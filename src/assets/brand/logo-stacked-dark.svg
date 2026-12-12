@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none" role="img" aria-label="Hubli Patidar Connect stacked logo">
+  <defs>
+    <linearGradient id="hpc-sd-lotus" x1="180" y1="54" x2="180" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D91F3A" />
+      <stop offset="100%" stop-color="#F26B2A" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(100, 12)">
+    <rect width="160" height="160" rx="45" fill="#5C1031" stroke="#4D1B33" stroke-width="2" />
+    <path
+      d="M39 85 V62 C39 52 45 49 51 48 C52 39 60 33 69 31 C75 29 78 24 80 21 C82 24 85 29 91 31 C100 33 108 39 109 48 C115 49 121 52 121 62 V85"
+      stroke="#FFF8FB"
+      stroke-width="4.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="80" cy="79" r="30" fill="url(#hpc-sd-lotus)" stroke="#FFF8FB" stroke-width="2" />
+    <circle cx="80" cy="79" r="23" fill="#F5A623" />
+    <circle cx="80" cy="79" r="20.5" fill="#FFF8FB" />
+    <circle cx="80" cy="79" r="18.5" fill="#C81E6B" />
+    <text
+      x="80"
+      y="89"
+      text-anchor="middle"
+      fill="#FFF8FB"
+      font-family="'Noto Sans Devanagari', Poppins, sans-serif"
+      font-size="26"
+      font-weight="700"
+    >&#x0950;</text>
+    <path
+      d="M78 140 H62 C60 132 57 128 50 123 C40 117 34 106 31 90 C30 86 34 85 36 89 L42 105 L39 84 C38 80 42 80 44 83 L49 102 L47 85 C47 81 51 81 52 86 L56 105 C59 104 62 106 65 110 L72 122 C76 128 78 133 78 140 Z"
+      fill="#F5A623"
+    />
+    <path
+      d="M82 140 H98 C100 132 103 128 110 123 C120 117 126 106 129 90 C130 86 126 85 124 89 L118 105 L121 84 C122 80 118 80 116 83 L111 102 L113 85 C113 81 109 81 108 86 L104 105 C101 104 98 106 95 110 L88 122 C84 128 82 133 82 140 Z"
+      fill="#F5A623"
+    />
+  </g>
+  <text
+    x="180"
+    y="220"
+    text-anchor="middle"
+    fill="#FFF8FB"
+    font-family="Poppins, system-ui, sans-serif"
+    font-size="40"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >Hubli Patidar</text>
+  <rect x="28" y="254" width="12" height="5" rx="2.5" fill="#F5A623" />
+  <rect x="46" y="254" width="38" height="5" rx="2.5" fill="#F5A623" />
+  <text
+    x="180"
+    y="268"
+    text-anchor="middle"
+    fill="#E0408A"
+    font-family="Poppins, system-ui, sans-serif"
+    font-size="36"
+    font-weight="600"
+    letter-spacing="-0.3"
+  >Connect</text>
+  <rect x="276" y="254" width="38" height="5" rx="2.5" fill="#F5A623" />
+  <rect x="320" y="254" width="12" height="5" rx="2.5" fill="#F5A623" />
+</svg>

@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { HealthPage } from '@/features/health/HealthPage';
+import { ThemeProvider } from '@/lib/theme';
 
 vi.mock('@/lib/supabase', () => ({
   isSupabaseConfigured: () => true,
@@ -28,11 +29,13 @@ describe('HealthPage', () => {
     });
 
     render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter>
-          <HealthPage />
-        </MemoryRouter>
-      </QueryClientProvider>,
+      <ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <MemoryRouter>
+            <HealthPage />
+          </MemoryRouter>
+        </QueryClientProvider>
+      </ThemeProvider>,
     );
 
     await waitFor(() => {

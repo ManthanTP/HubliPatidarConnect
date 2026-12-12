@@ -28,6 +28,7 @@ const LIGHT_TOKENS = {
   ink: '#3B0B22',
   brand: '#5C1031',
   magenta: '#C81E6B',
+  btnPrimary: '#C81E6B',
   gold: '#F5A623',
   bg: '#FFF8FB',
   surface: '#FFFFFF',
@@ -44,8 +45,11 @@ const DARK_TOKENS = {
   ink: '#FFF8FB',
   muted: '#D9B8C8',
   magenta: '#E0408A',
+  btnPrimary: '#C81E6B',
+  onMagenta: '#FFFFFF',
   gold: '#F5A623',
   brand: '#5C1031',
+  onBrand: '#FFF8FB',
 } as const;
 
 describe('PRD 7.2 & 7.3 color token WCAG AA contrast', () => {
@@ -57,25 +61,32 @@ describe('PRD 7.2 & 7.3 color token WCAG AA contrast', () => {
     expect(contrastRatio(LIGHT_TOKENS.muted, LIGHT_TOKENS.surface)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(LIGHT_TOKENS.magenta, LIGHT_TOKENS.surface)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(LIGHT_TOKENS.magenta, LIGHT_TOKENS.bg)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(LIGHT_TOKENS.onMagenta, LIGHT_TOKENS.magenta)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(LIGHT_TOKENS.onMagenta, LIGHT_TOKENS.btnPrimary)).toBeGreaterThanOrEqual(
+      4.5,
+    );
     expect(contrastRatio(LIGHT_TOKENS.onBrand, LIGHT_TOKENS.brand)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('meets AA (>= 4.5:1) for all dark theme text/background pairs', () => {
+  it('meets AA (>= 4.5:1 text, >= 3:1 borders) for all dark theme pairs', () => {
     expect(contrastRatio(DARK_TOKENS.ink, DARK_TOKENS.bg)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(DARK_TOKENS.ink, DARK_TOKENS.surface)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(DARK_TOKENS.ink, DARK_TOKENS.surfaceAlt)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(DARK_TOKENS.muted, DARK_TOKENS.bg)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(DARK_TOKENS.muted, DARK_TOKENS.surface)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(DARK_TOKENS.magenta, DARK_TOKENS.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(DARK_TOKENS.magenta, DARK_TOKENS.surface)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(DARK_TOKENS.onMagenta, DARK_TOKENS.btnPrimary)).toBeGreaterThanOrEqual(
+      4.5,
+    );
     expect(contrastRatio(DARK_TOKENS.gold, DARK_TOKENS.bg)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(DARK_TOKENS.gold, DARK_TOKENS.brand)).toBeGreaterThanOrEqual(4.5);
+    // Dark outline button border contrast >= 3:1
+    expect(contrastRatio(DARK_TOKENS.muted, DARK_TOKENS.surface)).toBeGreaterThanOrEqual(3);
   });
 
   it('enforces that gold text fails contrast on light backgrounds (PRD 7.2 rule)', () => {
     expect(contrastRatio(LIGHT_TOKENS.gold, LIGHT_TOKENS.bg)).toBeLessThan(3);
     expect(contrastRatio(LIGHT_TOKENS.gold, LIGHT_TOKENS.surface)).toBeLessThan(3);
-    // Gold text is allowed on dark brand burgundy
     expect(contrastRatio(LIGHT_TOKENS.gold, LIGHT_TOKENS.brand)).toBeGreaterThanOrEqual(4.5);
   });
 });

@@ -39,6 +39,162 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          is_public: boolean
+          key: string
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          is_public?: boolean
+          key: string
+          updated_at?: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          is_public?: boolean
+          key?: string
+          updated_at?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after: Json | null
+          before: Json | null
+          created_at: string
+          entity: string
+          entity_id: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity: string
+          entity_id?: string | null
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after?: Json | null
+          before?: Json | null
+          created_at?: string
+          entity?: string
+          entity_id?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      device_tokens: {
+        Row: {
+          id: string
+          platform: string
+          profile_id: string
+          token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          platform?: string
+          profile_id: string
+          token: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          platform?: string
+          profile_id?: string
+          token?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "device_tokens_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      families: {
+        Row: {
+          code: string
+          created_at: string
+          head_profile_id: string | null
+          id: string
+          name: string
+          status: Database["public"]["Enums"]["member_status"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          head_profile_id?: string | null
+          id?: string
+          name: string
+          status?: Database["public"]["Enums"]["member_status"]
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          head_profile_id?: string | null
+          id?: string
+          name?: string
+          status?: Database["public"]["Enums"]["member_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "families_head_profile_id_fkey"
+            columns: ["head_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      groups: {
+        Row: {
+          id: string
+          is_fixed: boolean
+          name_en: string
+          name_gu: string
+          name_hi: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          is_fixed?: boolean
+          name_en: string
+          name_gu: string
+          name_hi: string
+          sort_order?: number
+        }
+        Update: {
+          id?: string
+          is_fixed?: boolean
+          name_en?: string
+          name_gu?: string
+          name_hi?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       health_check: {
         Row: {
           checked_at: string
@@ -58,12 +214,305 @@ export type Database = {
         }
         Relationships: []
       }
+      person_contacts: {
+        Row: {
+          email: string | null
+          hide_phone: boolean
+          person_id: string
+          phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          email?: string | null
+          hide_phone?: boolean
+          person_id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          email?: string | null
+          hide_phone?: boolean
+          person_id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "person_contacts_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: true
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      person_private: {
+        Row: {
+          address: string | null
+          anniversary: string | null
+          dob: string | null
+          notes: string | null
+          person_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          anniversary?: string | null
+          dob?: string | null
+          notes?: string | null
+          person_id: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          anniversary?: string | null
+          dob?: string | null
+          notes?: string | null
+          person_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "person_private_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: true
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      persons: {
+        Row: {
+          area: string | null
+          blood_group: string | null
+          claimed_profile_id: string | null
+          created_at: string
+          family_id: string
+          father_id: string | null
+          full_name: string
+          full_name_local: string | null
+          gender: Database["public"]["Enums"]["gender_type"] | null
+          group_id: string | null
+          id: string
+          is_alive: boolean
+          is_blood_donor: boolean
+          mother_id: string | null
+          occupation: string | null
+          photo_url: string | null
+          spouse_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          area?: string | null
+          blood_group?: string | null
+          claimed_profile_id?: string | null
+          created_at?: string
+          family_id: string
+          father_id?: string | null
+          full_name: string
+          full_name_local?: string | null
+          gender?: Database["public"]["Enums"]["gender_type"] | null
+          group_id?: string | null
+          id?: string
+          is_alive?: boolean
+          is_blood_donor?: boolean
+          mother_id?: string | null
+          occupation?: string | null
+          photo_url?: string | null
+          spouse_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          area?: string | null
+          blood_group?: string | null
+          claimed_profile_id?: string | null
+          created_at?: string
+          family_id?: string
+          father_id?: string | null
+          full_name?: string
+          full_name_local?: string | null
+          gender?: Database["public"]["Enums"]["gender_type"] | null
+          group_id?: string | null
+          id?: string
+          is_alive?: boolean
+          is_blood_donor?: boolean
+          mother_id?: string | null
+          occupation?: string | null
+          photo_url?: string | null
+          spouse_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "persons_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "families"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "persons_father_id_fkey"
+            columns: ["father_id"]
+            isOneToOne: false
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "persons_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "persons_mother_id_fkey"
+            columns: ["mother_id"]
+            isOneToOne: false
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "persons_spouse_id_fkey"
+            columns: ["spouse_id"]
+            isOneToOne: false
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          family_id: string | null
+          font_scale: string
+          haptics_on: boolean
+          id: string
+          is_family_head: boolean
+          language: Database["public"]["Enums"]["app_language"]
+          must_change_password: boolean
+          person_id: string | null
+          reminders_on: boolean
+          role: Database["public"]["Enums"]["app_role"]
+          status: Database["public"]["Enums"]["member_status"]
+          theme: Database["public"]["Enums"]["app_theme"]
+          tour_seen: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          family_id?: string | null
+          font_scale?: string
+          haptics_on?: boolean
+          id: string
+          is_family_head?: boolean
+          language?: Database["public"]["Enums"]["app_language"]
+          must_change_password?: boolean
+          person_id?: string | null
+          reminders_on?: boolean
+          role?: Database["public"]["Enums"]["app_role"]
+          status?: Database["public"]["Enums"]["member_status"]
+          theme?: Database["public"]["Enums"]["app_theme"]
+          tour_seen?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          family_id?: string | null
+          font_scale?: string
+          haptics_on?: boolean
+          id?: string
+          is_family_head?: boolean
+          language?: Database["public"]["Enums"]["app_language"]
+          must_change_password?: boolean
+          person_id?: string | null
+          reminders_on?: boolean
+          role?: Database["public"]["Enums"]["app_role"]
+          status?: Database["public"]["Enums"]["member_status"]
+          theme?: Database["public"]["Enums"]["app_theme"]
+          tour_seen?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "families"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: true
+            referencedRelation: "persons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_set_role: {
+        Args: {
+          p_profile_id: string
+          p_role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: Json
+      }
+      admin_set_status: {
+        Args: {
+          p_profile_id: string
+          p_status: Database["public"]["Enums"]["member_status"]
+        }
+        Returns: Json
+      }
+      approve_member: { Args: { p_profile_id: string }; Returns: Json }
+      complete_password_change: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      create_family_signup: {
+        Args: {
+          p_email?: string
+          p_family_name: string
+          p_full_name: string
+          p_full_name_local?: string
+          p_gender?: Database["public"]["Enums"]["gender_type"]
+          p_phone: string
+        }
+        Returns: Json
+      }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_approved: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_manager_or_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      is_my_family_head: { Args: Record<PropertyKey, never>; Returns: boolean }
+      join_family: {
+        Args: {
+          p_email?: string
+          p_family_code: string
+          p_full_name: string
+          p_full_name_local?: string
+          p_gender?: Database["public"]["Enums"]["gender_type"]
+          p_phone: string
+        }
+        Returns: Json
+      }
+      my_family_id: { Args: Record<PropertyKey, never>; Returns: string }
+      my_role: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
+      normalize_phone: { Args: { p_raw: string }; Returns: string }
+      reject_member: { Args: { p_profile_id: string }; Returns: Json }
     }
     Enums: {
       app_language: "en" | "gu" | "hi"

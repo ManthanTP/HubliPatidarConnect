@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#5C1031</color>
+    <color name="colorPrimaryDark">#5C1031</color>
+    <color name="colorAccent">#C81E6B</color>
+    <color name="notification_accent">#C81E6B</color>
+    <color name="splash_background">#5C1031</color>
+</resources>

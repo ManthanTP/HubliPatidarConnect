@@ -16,6 +16,10 @@ const config: Config = {
         DEFAULT: 'var(--color-magenta)',
         hover: 'var(--color-magenta-hover)',
       },
+      'btn-primary': {
+        DEFAULT: 'var(--color-btn-primary)',
+        hover: 'var(--color-btn-primary-hover)',
+      },
       gold: 'var(--color-gold)',
       bg: 'var(--color-bg)',
       surface: {

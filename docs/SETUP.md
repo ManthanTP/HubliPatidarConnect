@@ -1,71 +1,83 @@
 # Hubli Patidar Connect — Manual Setup Steps
 
-Run these steps **in order** after pulling Phase 0.
+Docker is not required locally; run all database pushes, type generation, and Edge Function deployments against the remote Supabase project (`--remote`).
 
 ## 1. Local Environment Variables
 
-1. Confirm `.env.local` exists in the repository root (it is gitignored) and contains:
-   - `VITE_SUPABASE_URL` (your Supabase Project URL)
-   - `VITE_SUPABASE_ANON_KEY` (your Supabase anon/publishable key)
+1. Confirm `.env.local` exists in the repository root (gitignored) with:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY` (your `sb_publishable_...` key)
+   - `VITE_ALLOW_INDEXING=false` (keep `false` until Phase 4 public launch)
 2. Never put `SUPABASE_SERVICE_ROLE_KEY` in `.env`, `.env.local`, or any `VITE_` variable.
 
-## 2. Supabase CLI Login, Link, and First Migration
+## 2. Supabase Auth Dashboard Setting
 
-1. Log in to the Supabase CLI:
+1. Open **Supabase Dashboard → Authentication → Providers → Email**.
+2. Turn **Confirm email OFF** (required for mobile-number login mapping and instant `pending` registration status per PRD Section 4).
+
+## 3. Push Phase 1 Migration & Generate Types (`--remote`)
+
+1. Log in to the Supabase CLI (if not already logged in):
    ```bash
    npx supabase login
    ```
-2. Link this repository to your Supabase project (`ap-south-1` Mumbai):
+2. Link this repository to your project (if not already linked):
    ```bash
    npx supabase link --project-ref fhxsegockpiwoplupbry
    ```
-   _(Enter your database password when prompted.)_
-3. Push the Phase 0 migration (`extensions`, helper enums, and `health_check` table):
+3. Push all migrations to the remote database:
    ```bash
-   npx supabase db push
+   npx supabase db push --remote
    ```
-4. Regenerate TypeScript database types from the linked database:
+4. Regenerate TypeScript database types from the remote database:
    ```bash
    npm run types:supabase
    ```
 
-## 3. Verify Local Connection
+## 4. Set Edge Function Secrets & Deploy Functions
 
-1. Start the dev server:
+The client uses `sb_publishable_` keys, so Edge Functions are deployed with `--no-verify-jwt` and explicitly verify the caller's `Authorization: Bearer <token>` via `supabase.auth.getUser(token)` plus `profiles.role` and `profiles.status`.
+
+1. Set required Edge Function secrets (paste your real values only in your terminal, never in git):
    ```bash
-   npm run dev
+   npx supabase secrets set SUPABASE_SERVICE_ROLE_KEY="<your-service-role-key>"
    ```
-2. Open `http://localhost:5173/health` in your browser.
-3. Confirm it displays **Connected** and reads the seeded `health_check` row (`status: ok`).
+2. Deploy `reset-user-password` with `--no-verify-jwt`:
+   ```bash
+   npx supabase functions deploy reset-user-password --no-verify-jwt
+   ```
 
-## 4. Configure GitHub Repository Secrets
+## 5. Promote Your First Admin Account
 
-In your GitHub repository **Settings → Secrets and variables → Actions**, add:
+1. Sign up in the app (`/signup`) using **New Family**. You will land on `/pending`.
+2. Follow [docs/FIRST_ADMIN.md](./FIRST_ADMIN.md) to promote that account to `admin` and `approved` in the Supabase SQL Editor.
 
-- `SUPABASE_URL` — your Supabase project URL (`https://fhxsegockpiwoplupbry.supabase.co`)
-- `SUPABASE_ANON_KEY` — your Supabase anon/publishable key
+## 6. GitHub Secrets & Variables
 
-_(Used by `.github/workflows/keep-alive.yml` to ping `health_check` every 3 days so the free-tier project does not pause.)_
+In GitHub **Settings → Secrets and variables → Actions**:
 
-Optionally, under **Variables → Actions**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for CI build verification.
+- **Secrets** (for `keep-alive.yml` every 3 days):
+  - `SUPABASE_URL` = your Supabase project URL
+  - `SUPABASE_ANON_KEY` = your `sb_publishable_...` / anon key
+- **Variables** (optional for CI build verification):
+  - `VITE_SUPABASE_URL`
+  - `VITE_SUPABASE_ANON_KEY`
 
-## 5. Configure Vercel Environment Variables
+## 7. Vercel Environment Variables
 
-In your Vercel project **Settings → Environment Variables** (for Production and Preview):
+In Vercel **Settings → Environment Variables** (Production & Preview):
 
 - `VITE_SUPABASE_URL` = your Supabase project URL
-- `VITE_SUPABASE_ANON_KEY` = your Supabase anon/publishable key
+- `VITE_SUPABASE_ANON_KEY` = your `sb_publishable_...` / anon key
+- `VITE_ALLOW_INDEXING` = `false` (until Phase 4 public launch; also keep `X-Robots-Tag: noindex, nofollow` in `vercel.json` until launch)
 
-Do **not** add the service-role key to Vercel client environment variables.
+## 8. Android Build & Sync
 
-## 6. Android Build Prerequisites (When Ready to Build APK)
-
-1. Install Android Studio / Android SDK + JDK 17+ locally.
-2. Build and sync Capacitor assets:
+1. Build web bundle and sync Android assets/plugins:
    ```bash
    npm run build:android
    ```
-3. Open Android Studio to run on an emulator or device:
+2. Open Android Studio to run or build APK:
    ```bash
    npx cap open android
    ```

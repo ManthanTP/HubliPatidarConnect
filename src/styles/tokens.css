@@ -4,6 +4,8 @@
   --color-brand-hover: #7a1740;
   --color-magenta: #c81e6b;
   --color-magenta-hover: #a8175a;
+  --color-btn-primary: #c81e6b;
+  --color-btn-primary-hover: #a8175a;
   --color-gold: #f5a623;
   --color-bg: #fff8fb;
   --color-surface: #ffffff;
@@ -29,6 +31,8 @@
   --color-muted: #d9b8c8;
   --color-magenta: #e0408a;
   --color-magenta-hover: #c81e6b;
+  --color-btn-primary: #c81e6b;
+  --color-btn-primary-hover: #a8175a;
   --color-brand: #5c1031;
   --color-brand-hover: #7a1740;
   --color-gold: #f5a623;

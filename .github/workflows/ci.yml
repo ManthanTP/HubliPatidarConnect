@@ -40,40 +40,99 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
+          VITE_ALLOW_INDEXING: 'false'
 
-  # Enabled in Phase 1 once auth & public routes are implemented
-  e2e:
-    name: Playwright E2E (Stub - Phase 1+)
-    if: false
+  rls:
+    name: Supabase RLS & Grants Suite
     runs-on: ubuntu-latest
     needs: quality
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
 
-  # Enabled in Phase 1 once full RLS schema is implemented
-  rls:
-    name: Supabase RLS Suite (Stub - Phase 1+)
-    if: false
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local Supabase stack
+        run: npx supabase start
+
+      - name: Run RLS and Grants SQL suite
+        run: npm run test:rls -- --require-db
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: npx supabase stop --no-backup
+
+  e2e:
+    name: Playwright E2E & Accessibility
     runs-on: ubuntu-latest
     needs: quality
     steps:
-      - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
         with:
           version: latest
-      - run: npx supabase start
-      - run: npm run test:rls
 
-  # Enabled in Phase 1/6 once public website pages are implemented
+      - name: Start local Supabase stack
+        run: npx supabase start
+
+      - name: Export local Supabase env vars
+        run: |
+          npx supabase status -o env | while IFS='=' read -r k v; do
+            clean_v="${v%\"}"
+            clean_v="${clean_v#\"}"
+            case "$k" in
+              API_URL) echo "VITE_SUPABASE_URL=$clean_v" >> "$GITHUB_ENV" ;;
+              ANON_KEY) echo "VITE_SUPABASE_ANON_KEY=$clean_v" >> "$GITHUB_ENV" ;;
+              SERVICE_ROLE_KEY) echo "E2E_SUPABASE_SERVICE_ROLE_KEY=$clean_v" >> "$GITHUB_ENV" ;;
+            esac
+          done
+          echo "VITE_ALLOW_INDEXING=false" >> "$GITHUB_ENV"
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E and axe-core tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: npx supabase stop --no-backup
+
+  # Enabled in Phase 4/6 once full public content & SEO launch are enabled
   lighthouse:
-    name: Lighthouse CI (Stub - Phase 1+)
+    name: Lighthouse CI (Stub - Phase 4+)
     if: false
     runs-on: ubuntu-latest
     needs: quality

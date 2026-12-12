@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <circle cx="21" cy="21" r="10" fill="var(--color-surface, #FFFFFF)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <circle cx="21" cy="21" r="5" fill="var(--color-gold, #F5A623)" />
+  <path d="M28.5 28.5 L37 37" stroke="var(--color-magenta, #C81E6B)" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M28.5 28.5 L37 37" stroke="var(--color-ink, #3B0B22)" stroke-width="2" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome Om-lotus silhouette inside 66% safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M31,60 V46 C31,40 35,38 39,37 C40,32 45,29 50,27 C53,26 53.5,24 54,22 C54.5,24 55,26 58,27 C63,29 68,32 69,37 C73,38 77,40 77,46 V60" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,36 A15,15 0 1,0 54,66 A15,15 0 1,0 54,36 Z M54,43 A8,8 0 1,1 54,59 A8,8 0 1,1 54,43 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M53,82 H43 C42,77 40,74 35,71 C29,67 25,60 23,51 C23,49 25,49 26,51 L31,62 L35,64 L40,70 L49,76 C51,78 53,80 53,82 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,82 H65 C66,77 68,74 73,71 C79,67 83,60 85,51 C85,49 83,49 82,51 L77,62 L73,64 L68,70 L59,76 C57,78 55,80 55,82 Z" />
+</vector>

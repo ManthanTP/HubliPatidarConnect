@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <rect x="10" y="11" width="28" height="26" rx="4" fill="var(--color-surface, #FFFFFF)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <rect x="14" y="17" width="9" height="9" rx="1.5" fill="var(--color-gold, #F5A623)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <rect x="26" y="19" width="8" height="10" rx="1.5" fill="var(--color-magenta, #C81E6B)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <path d="M15 31 H22" stroke="var(--color-ink, #3B0B22)" stroke-width="2" stroke-linecap="round" />
+</svg>

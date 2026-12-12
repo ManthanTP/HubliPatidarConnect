@@ -25,3 +25,20 @@
 
 8. **Explicit API Role GRANTs Policy**
    - Every new table, view, sequence, and function exposed through the API must have explicit GRANTs in its own migration. Grant only what each role needs (e.g. SELECT/INSERT/UPDATE/DELETE per table) and rely on RLS for row access. Never grant anything to `anon` unless a public page needs it. Private tables get no `anon` grants. Revoke `EXECUTE` from `public` on `SECURITY DEFINER` functions and grant it only to the roles that need it.
+
+## Phase 1
+
+9. **Dark Theme Contrast & Button Primary Token**
+   - While `--color-magenta` lifts to `#E0408A` in dark mode for links/icons on `#1A0610`/`#2A0B1B` (passing 4.5:1 AA), white `#FFFFFF` text on `#E0408A` is 3.77:1. Solid primary buttons/badges therefore use `--color-btn-primary: #C81E6B` (`5.30:1` with `#FFFFFF` in both light and dark themes), outline buttons use `border-muted text-ink` in dark mode, and `BrandLogo` swaps automatically between light and dark SVG wordmarks.
+
+10. **Edge Functions with New Publishable Keys (`sb_publishable_`)**
+    - Deployed with `--no-verify-jwt` because the client uses `sb_publishable_` keys. Every Edge Function explicitly reads the `Authorization: Bearer <token>` header, verifies the caller via `supabase.auth.getUser(token)`, and checks `profiles.role` and `profiles.status` using the service role client.
+
+11. **Pre-Launch `noindex` Gate (`VITE_ALLOW_INDEXING`)**
+    - Defaulted `VITE_ALLOW_INDEXING=false` across `.env.example`, `.env.local`, `SeoHead`, `generate-seo-files.mjs`, and `X-Robots-Tag: noindex, nofollow` in `vercel.json` until Phase 4 public launch.
+
+12. **Internal Rate-Limit Schema (`app_private`)**
+    - Placed `join_rate_limits` inside a private `app_private` schema with all privileges revoked from `PUBLIC`, `anon`, and `authenticated` so rate-limit state is never exposed via PostgREST while keeping `join_family` rate-limited (5 attempts / 15 minutes).
+
+13. **Remote Local Workflow vs. CI Stack**
+    - Because Docker is unavailable on the local development machine, local commands target `--remote` (`supabase db push --remote`, `supabase gen types typescript --remote`, `supabase functions deploy`), while GitHub Actions CI (`rls` and `e2e` jobs) runs `supabase start` against a local Docker Supabase stack.

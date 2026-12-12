@@ -6,7 +6,7 @@ const target = resolve(process.cwd(), 'src/lib/database.types.ts');
 const useLocal = process.argv.includes('--local');
 const cmd = useLocal
   ? 'npx supabase gen types typescript --local'
-  : 'npx supabase gen types typescript --linked';
+  : 'npx supabase gen types typescript --remote';
 
 try {
   const output = execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
@@ -14,7 +14,7 @@ try {
   console.log(`Updated ${target}`);
 } catch (error) {
   console.error(
-    'Failed to generate Supabase types. Ensure `supabase link` has been run or pass `--local` with local Supabase running.',
+    'Failed to generate Supabase types. Ensure `supabase link` has been run (or pass `--local` in CI with local Supabase running).',
   );
   process.exit(
     error instanceof Error && 'status' in error && typeof error.status === 'number'

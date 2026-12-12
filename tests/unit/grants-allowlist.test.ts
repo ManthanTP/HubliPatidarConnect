@@ -38,10 +38,23 @@ function parsePrivileges(privList: string): string[] {
   if (normalized === 'ALL' || normalized === 'ALL PRIVILEGES') {
     return [...ALL_TABLE_PRIVILEGES];
   }
-  return normalized
-    .split(',')
-    .map((p) => p.trim())
-    .filter(Boolean);
+  // Handle column-level grants like "UPDATE (col1, col2)"
+  const results: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (const ch of normalized) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      if (current.trim()) results.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += ch;
+  }
+  if (current.trim()) results.push(current.trim());
+
+  return results.map((item) => item.replace(/\([^)]*\)/g, '').trim()).filter(Boolean);
 }
 
 function analyzeMigrations() {
@@ -54,6 +67,8 @@ function analyzeMigrations() {
   const rlsEnabled = new Set<string>();
   const schemaUsage = new Set<ApiRole>();
   const grants = new Map<string, Record<ApiRole, Set<string>>>();
+  const securityDefinerFunctions = new Set<string>();
+  const revokedFromPublic = new Set<string>();
 
   const ensureTableGrantMap = (tableName: string) => {
     let entry = grants.get(tableName);
@@ -74,7 +89,7 @@ function analyzeMigrations() {
       if (!normalized) continue;
 
       const createTableMatch = normalized.match(
-        /^CREATE TABLE(?:\s+IF NOT EXISTS)?\s+(?:public\.)?"?([a-zA-Z0-9_]+)"?\s*\(/i,
+        /^CREATE TABLE(?:\s+IF NOT EXISTS)?\s+public\."?([a-zA-Z0-9_]+)"?\s*\(/i,
       );
       if (createTableMatch?.[1]) {
         const tableName = createTableMatch[1].toLowerCase();
@@ -83,7 +98,7 @@ function analyzeMigrations() {
       }
 
       const rlsMatch = normalized.match(
-        /^ALTER TABLE(?:\s+IF EXISTS)?\s+(?:public\.)?"?([a-zA-Z0-9_]+)"?\s+ENABLE ROW LEVEL SECURITY$/i,
+        /^ALTER TABLE(?:\s+IF EXISTS)?\s+public\."?([a-zA-Z0-9_]+)"?\s+ENABLE ROW LEVEL SECURITY$/i,
       );
       if (rlsMatch?.[1]) {
         rlsEnabled.add(rlsMatch[1].toLowerCase());
@@ -99,7 +114,7 @@ function analyzeMigrations() {
       }
 
       const grantTableMatch = normalized.match(
-        /^GRANT\s+(.+?)\s+ON\s+(?:TABLE\s+)?(?:public\.)?"?([a-zA-Z0-9_]+)"?\s+TO\s+(.+)$/i,
+        /^GRANT\s+(.+?)\s+ON\s+(?:TABLE\s+)?public\."?([a-zA-Z0-9_]+)"?\s+TO\s+(.+)$/i,
       );
       if (grantTableMatch?.[1] && grantTableMatch[2] && grantTableMatch[3]) {
         const privs = parsePrivileges(grantTableMatch[1]);
@@ -114,7 +129,7 @@ function analyzeMigrations() {
       }
 
       const revokeTableMatch = normalized.match(
-        /^REVOKE\s+(.+?)\s+ON\s+(?:TABLE\s+)?(?:public\.)?"?([a-zA-Z0-9_]+)"?\s+FROM\s+(.+)$/i,
+        /^REVOKE\s+(.+?)\s+ON\s+(?:TABLE\s+)?public\."?([a-zA-Z0-9_]+)"?\s+FROM\s+(.+)$/i,
       );
       if (revokeTableMatch?.[1] && revokeTableMatch[2] && revokeTableMatch[3]) {
         const privs = parsePrivileges(revokeTableMatch[1]);
@@ -127,10 +142,33 @@ function analyzeMigrations() {
           }
         }
       }
+
+      if (/\bSECURITY\s+DEFINER\b/i.test(normalized)) {
+        const fnMatch = normalized.match(
+          /^CREATE(?:\s+OR\s+REPLACE)?\s+FUNCTION\s+public\.([a-zA-Z0-9_]+)\s*\(/i,
+        );
+        if (fnMatch?.[1]) {
+          securityDefinerFunctions.add(fnMatch[1].toLowerCase());
+        }
+      }
+
+      const revokeFnMatch = normalized.match(
+        /^REVOKE\s+ALL\s+ON\s+FUNCTION\s+public\.([a-zA-Z0-9_]+)\([^)]*\)\s+FROM\s+PUBLIC$/i,
+      );
+      if (revokeFnMatch?.[1]) {
+        revokedFromPublic.add(revokeFnMatch[1].toLowerCase());
+      }
     }
   }
 
-  return { tables, rlsEnabled, schemaUsage, grants };
+  return {
+    tables,
+    rlsEnabled,
+    schemaUsage,
+    grants,
+    securityDefinerFunctions,
+    revokedFromPublic,
+  };
 }
 
 describe('Supabase public schema grants and RLS allowlist', () => {
@@ -144,7 +182,6 @@ describe('Supabase public schema grants and RLS allowlist', () => {
     const { tables, rlsEnabled, grants } = analyzeMigrations();
     const allowlistedTables = Object.keys(allowlist.tables).sort();
 
-    // Every table in migrations must be in the allowlist and vice-versa
     expect([...tables].sort()).toEqual(allowlistedTables);
 
     for (const tableName of tables) {
@@ -168,6 +205,17 @@ describe('Supabase public schema grants and RLS allowlist', () => {
         [...tableGrants.authenticated].sort(),
         `Unexpected authenticated grants on public.${tableName}`,
       ).toEqual([...expected.authenticated].sort());
+    }
+  });
+
+  it('revokes PUBLIC EXECUTE on every public SECURITY DEFINER function', () => {
+    const { securityDefinerFunctions, revokedFromPublic } = analyzeMigrations();
+    expect(securityDefinerFunctions.size).toBeGreaterThan(0);
+    for (const fnName of securityDefinerFunctions) {
+      expect(
+        revokedFromPublic.has(fnName),
+        `SECURITY DEFINER function public.${fnName} must revoke EXECUTE from PUBLIC`,
+      ).toBe(true);
     }
   });
 });

@@ -1,0 +1,305 @@
+import { Browser } from '@capacitor/browser';
+import {
+  Calendar,
+  Home,
+  LogOut,
+  Menu,
+  ShieldCheck,
+  TreePine,
+  Users,
+  UserCheck,
+  WifiOff,
+} from 'lucide-react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { BrandLogo } from '@/components/BrandLogo';
+import { Icon } from '@/components/Icon';
+import { PreferencesBar } from '@/components/PreferencesBar';
+import { Button, Dialog, Sheet, useToast } from '@/components/ui';
+import { useAuth } from '@/features/auth/AuthContext';
+import { isNativeApp, useAndroidBackButton, useNetworkStatus } from '@/lib/capacitor';
+import { cn } from '@/lib/cn';
+import { checkForcedAppUpdate, type ForcedUpdateStatus } from '@/lib/forcedUpdate';
+
+interface NavItem {
+  to: string;
+  labelKey: string;
+  icon: typeof Home;
+  end?: boolean;
+}
+
+const PRIMARY_TABS: NavItem[] = [
+  { to: '/app', labelKey: 'nav.home', icon: Home, end: true },
+  { to: '/app/members', labelKey: 'nav.members', icon: Users },
+  { to: '/app/family', labelKey: 'nav.family', icon: TreePine },
+  { to: '/app/events', labelKey: 'nav.events', icon: Calendar },
+  { to: '/app/more', labelKey: 'nav.more', icon: Menu },
+];
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const { profile, logout } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const { isOnline } = useNetworkStatus();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState<ForcedUpdateStatus | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void checkForcedAppUpdate().then((res) => {
+      if (active && res.updateRequired) {
+        setUpdateStatus(res);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    navigate('/app', { replace: true });
+  }, [navigate]);
+
+  const handleNavigateBack = useCallback(() => {
+    navigate(-1);
+  }, [navigate]);
+
+  const handlePromptExit = useCallback(() => {
+    toast({ title: t('common.pressBackAgain') });
+  }, [toast, t]);
+
+  useAndroidBackButton({
+    pathname: location.pathname,
+    onGoHome: handleGoHome,
+    onNavigateBack: handleNavigateBack,
+    onPromptExit: handlePromptExit,
+  });
+
+  const handleLogout = async () => {
+    setMoreOpen(false);
+    await logout();
+    navigate('/login', { replace: true });
+  };
+
+  const canReviewFamily = profile?.is_family_head || profile?.role === 'admin';
+  const isAdmin = profile?.role === 'admin';
+
+  return (
+    <div className="min-h-screen bg-bg text-ink">
+      {/* Desktop Sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-surface p-4 md:flex">
+        <Link to="/app" className="mb-6 flex items-center px-2">
+          <BrandLogo variant="horizontal" className="h-11 w-auto" />
+        </Link>
+
+        <nav aria-label="Member navigation" className="flex-1 space-y-1">
+          {PRIMARY_TABS.slice(0, 4).map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-3 rounded-button px-3.5 py-2.5 text-sm font-semibold transition-colors',
+                  isActive ? 'bg-surface-alt text-magenta' : 'text-ink hover:bg-surface-alt/70',
+                )
+              }
+            >
+              <Icon icon={item.icon} size={18} />
+              <span>{t(item.labelKey)}</span>
+            </NavLink>
+          ))}
+
+          {canReviewFamily ? (
+            <NavLink
+              to="/app/family-approvals"
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-3 rounded-button px-3.5 py-2.5 text-sm font-semibold transition-colors',
+                  isActive ? 'bg-surface-alt text-magenta' : 'text-ink hover:bg-surface-alt/70',
+                )
+              }
+            >
+              <Icon icon={UserCheck} size={18} />
+              <span>{t('nav.familyApprovals')}</span>
+            </NavLink>
+          ) : null}
+
+          {isAdmin ? (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-3 rounded-button px-3.5 py-2.5 text-sm font-semibold transition-colors',
+                  isActive ? 'bg-surface-alt text-magenta' : 'text-ink hover:bg-surface-alt/70',
+                )
+              }
+            >
+              <Icon icon={ShieldCheck} size={18} />
+              <span>{t('nav.admin')}</span>
+            </NavLink>
+          ) : null}
+        </nav>
+
+        <div className="space-y-3 border-t border-border pt-4">
+          <PreferencesBar showFontScale />
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full"
+            onClick={() => {
+              void handleLogout();
+            }}
+          >
+            <Icon icon={LogOut} size={15} />
+            {t('common.logout')}
+          </Button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex min-h-screen flex-col md:pl-64">
+        {/* Top Mobile Header */}
+        <header className="pt-safe sticky top-0 z-20 border-b border-border bg-surface/95 backdrop-blur md:hidden">
+          <div className="flex items-center justify-between px-4 py-2.5">
+            <Link to="/app" className="flex items-center">
+              <BrandLogo variant="horizontal" className="h-9 w-auto" />
+            </Link>
+            <PreferencesBar compact />
+          </div>
+        </header>
+
+        {/* Network Offline Banner */}
+        {!isOnline ? (
+          <div
+            role="status"
+            className="flex items-center justify-center gap-2 bg-brand px-4 py-2 text-xs font-semibold text-on-brand"
+          >
+            <Icon icon={WifiOff} size={14} className="text-gold" />
+            <span>{t('common.offlineBanner')}</span>
+          </div>
+        ) : null}
+
+        <main className="flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-10">{children}</main>
+      </div>
+
+      {/* Mobile Bottom Tab Bar (PRD 7.6 & N2) */}
+      <nav
+        aria-label="Bottom tabs"
+        className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface md:hidden"
+      >
+        <div className="grid grid-cols-5">
+          {PRIMARY_TABS.slice(0, 4).map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  'relative flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-semibold',
+                  isActive ? 'text-magenta' : 'text-muted',
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Icon icon={item.icon} size={20} />
+                  <span>{t(item.labelKey)}</span>
+                  {isActive ? (
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
+                  ) : null}
+                </>
+              )}
+            </NavLink>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => {
+              setMoreOpen(true);
+            }}
+            className="flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-semibold text-muted"
+          >
+            <Icon icon={Menu} size={20} />
+            <span>{t('nav.more')}</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile More Sheet */}
+      <Sheet open={moreOpen} onOpenChange={setMoreOpen} title={t('nav.more')}>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            {canReviewFamily ? (
+              <Link
+                to="/app/family-approvals"
+                onClick={() => {
+                  setMoreOpen(false);
+                }}
+                className="flex items-center gap-3 rounded-button border border-border bg-bg px-4 py-3 text-sm font-semibold text-ink hover:bg-surface-alt"
+              >
+                <Icon icon={UserCheck} size={18} className="text-magenta" />
+                {t('nav.familyApprovals')}
+              </Link>
+            ) : null}
+
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                onClick={() => {
+                  setMoreOpen(false);
+                }}
+                className="flex items-center gap-3 rounded-button border border-border bg-bg px-4 py-3 text-sm font-semibold text-ink hover:bg-surface-alt"
+              >
+                <Icon icon={ShieldCheck} size={18} className="text-magenta" />
+                {t('nav.admin')}
+              </Link>
+            ) : null}
+          </div>
+
+          <div className="rounded-tile border border-border bg-bg p-3.5">
+            <p className="mb-2 text-xs font-semibold text-muted">{t('nav.settings')}</p>
+            <PreferencesBar showFontScale />
+          </div>
+
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => {
+              void handleLogout();
+            }}
+          >
+            <Icon icon={LogOut} size={16} />
+            {t('common.logout')}
+          </Button>
+        </div>
+      </Sheet>
+
+      {/* Forced Update Blocking Screen (PRD F35) */}
+      <Dialog
+        open={Boolean(updateStatus?.updateRequired)}
+        onOpenChange={() => {}}
+        title={t('common.updateRequiredTitle')}
+        description={updateStatus?.message ?? t('common.updateRequiredBody')}
+      >
+        {updateStatus?.apkUrl ? (
+          <Button
+            className="w-full"
+            onClick={() => {
+              if (isNativeApp()) {
+                void Browser.open({ url: updateStatus.apkUrl ?? '' });
+              } else {
+                window.open(updateStatus.apkUrl ?? '', '_blank', 'noopener,noreferrer');
+              }
+            }}
+          >
+            {t('common.downloadUpdate')}
+          </Button>
+        ) : null}
+      </Dialog>
+    </div>
+  );
+}

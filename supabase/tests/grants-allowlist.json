@@ -1,8 +1,44 @@
 {
   "tables": {
+    "app_settings": {
+      "anon": ["SELECT"],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "audit_log": {
+      "anon": [],
+      "authenticated": ["SELECT"]
+    },
+    "device_tokens": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "families": {
+      "anon": [],
+      "authenticated": ["SELECT"]
+    },
+    "groups": {
+      "anon": [],
+      "authenticated": ["SELECT"]
+    },
     "health_check": {
       "anon": ["SELECT"],
       "authenticated": ["SELECT"]
+    },
+    "person_contacts": {
+      "anon": [],
+      "authenticated": ["SELECT"]
+    },
+    "person_private": {
+      "anon": [],
+      "authenticated": ["SELECT", "UPDATE"]
+    },
+    "persons": {
+      "anon": [],
+      "authenticated": ["SELECT"]
+    },
+    "profiles": {
+      "anon": [],
+      "authenticated": ["SELECT", "UPDATE"]
     }
   }
 }

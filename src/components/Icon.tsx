@@ -2,7 +2,19 @@ import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export type ModuleIconName =
-  'members' | 'family-tree' | 'events' | 'wadi-calendar' | 'businesses' | 'notices';
+  | 'members'
+  | 'family-tree'
+  | 'events'
+  | 'wadi-calendar'
+  | 'businesses'
+  | 'notices'
+  | 'complaints'
+  | 'gallery'
+  | 'search'
+  | 'emergency'
+  | 'board'
+  | 'links'
+  | 'id-card';
 
 export interface ModuleIconProps {
   name: ModuleIconName;
@@ -349,6 +361,206 @@ function ModuleSvg({ name, size }: { name: ModuleIconName; size: number }) {
             stroke="var(--color-gold)"
             strokeWidth="2"
             strokeLinecap="round"
+          />
+        </svg>
+      );
+    case 'complaints':
+      return (
+        <svg {...sharedProps}>
+          <path
+            d="M10 12 H38 V30 H22 L14 37 V30 H10 V12 Z"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24 17 V23"
+            stroke="var(--color-magenta)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <circle cx="24" cy="26.5" r="1.5" fill="var(--color-gold)" />
+        </svg>
+      );
+    case 'gallery':
+      return (
+        <svg {...sharedProps}>
+          <rect
+            x="9"
+            y="13"
+            width="30"
+            height="22"
+            rx="4"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <circle
+            cx="17"
+            cy="20"
+            r="3"
+            fill="var(--color-gold)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <path
+            d="M11 33 L20 24 L27 30 L31 26 L37 33 Z"
+            fill="var(--color-magenta)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'search':
+      return (
+        <svg {...sharedProps}>
+          <circle
+            cx="21"
+            cy="21"
+            r="10"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <circle cx="21" cy="21" r="5" fill="var(--color-gold)" />
+          <path
+            d="M28.5 28.5 L37 37"
+            stroke="var(--color-magenta)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M28.5 28.5 L37 37"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case 'emergency':
+      return (
+        <svg {...sharedProps}>
+          <rect
+            x="9"
+            y="14"
+            width="30"
+            height="22"
+            rx="5"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <path
+            d="M24 19 V31 M18 25 H30"
+            stroke="var(--color-magenta)"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M18 14 V11 C18 9.9 18.9 9 20 9 H28 C29.1 9 30 9.9 30 11 V14"
+            stroke="var(--color-gold)"
+            strokeWidth="2"
+          />
+        </svg>
+      );
+    case 'board':
+      return (
+        <svg {...sharedProps}>
+          <rect
+            x="10"
+            y="11"
+            width="28"
+            height="26"
+            rx="4"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <rect
+            x="14"
+            y="17"
+            width="9"
+            height="9"
+            rx="1.5"
+            fill="var(--color-gold)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <rect
+            x="26"
+            y="19"
+            width="8"
+            height="10"
+            rx="1.5"
+            fill="var(--color-magenta)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <path d="M15 31 H22" stroke="var(--color-ink)" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case 'links':
+      return (
+        <svg {...sharedProps}>
+          <path
+            d="M20 28 L28 20"
+            stroke="var(--color-gold)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M19 22 L15 26 C12.8 28.2 12.8 31.8 15 34 C17.2 36.2 20.8 36.2 23 34 L27 30"
+            stroke="var(--color-ink)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M29 26 L33 22 C35.2 19.8 35.2 16.2 33 14 C30.8 11.8 27.2 11.8 25 14 L21 18"
+            stroke="var(--color-magenta)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case 'id-card':
+      return (
+        <svg {...sharedProps}>
+          <rect
+            x="8"
+            y="13"
+            width="32"
+            height="22"
+            rx="4"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <circle
+            cx="17"
+            cy="22"
+            r="3.5"
+            fill="var(--color-magenta)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          />
+          <path
+            d="M12.5 30 C12.5 27.5 14.5 26 17 26 C19.5 26 21.5 27.5 21.5 30"
+            fill="var(--color-gold)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <rect
+            x="26"
+            y="19"
+            width="9"
+            height="9"
+            rx="1"
+            fill="var(--color-gold)"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
           />
         </svg>
       );

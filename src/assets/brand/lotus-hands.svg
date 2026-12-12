@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="hpc-eh-lotus" x1="90" y1="22" x2="90" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D91F3A" />
+      <stop offset="100%" stop-color="#F26B2A" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="90" cy="122" rx="54" ry="8" fill="var(--color-surface-alt, #F8E9F0)" />
+  <path d="M90 22 C99 36 102 52 90 66 C78 52 81 36 90 22 Z" fill="url(#hpc-eh-lotus)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <path d="M114 30 C114 46 108 58 94 67 C91 52 100 39 114 30 Z" fill="url(#hpc-eh-lotus)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <path d="M66 30 C80 39 89 52 86 67 C72 58 66 46 66 30 Z" fill="url(#hpc-eh-lotus)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <path d="M130 50 C122 64 110 72 95 72 C99 58 113 50 130 50 Z" fill="var(--color-magenta, #C81E6B)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <path d="M50 50 C67 50 81 58 85 72 C70 72 58 64 50 50 Z" fill="var(--color-magenta, #C81E6B)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <circle cx="90" cy="64" r="14" fill="var(--color-gold, #F5A623)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" />
+  <path d="M87 118 H67 C64 109 60 104 51 98 C39 90 32 76 29 58 C28 53 33 52 35 57 L43 76 L39 52 C38 47 43 47 45 51 L52 73 L50 53 C50 49 55 49 56 54 L60 75 C65 74 70 77 73 83 L81 97 C85 103 87 110 87 118 Z" fill="var(--color-gold, #F5A623)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" stroke-linejoin="round" />
+  <path d="M93 118 H113 C116 109 120 104 129 98 C141 90 148 76 151 58 C152 53 147 52 145 57 L137 76 L141 52 C142 47 137 47 135 51 L128 73 L130 53 C130 49 125 49 124 54 L120 75 C115 74 110 77 107 83 L99 97 C95 103 93 110 93 118 Z" fill="var(--color-gold, #F5A623)" stroke="var(--color-ink, #3B0B22)" stroke-width="2" stroke-linejoin="round" />
+</svg>
