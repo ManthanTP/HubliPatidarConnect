@@ -135,6 +135,188 @@ export type Database = {
         }
         Relationships: []
       }
+      board_posts: {
+        Row: {
+          author_id: string
+          contact_note: string | null
+          created_at: string
+          description: string
+          expires_at: string
+          id: string
+          is_resolved: boolean
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["board_post_status"]
+          title: string
+          type: Database["public"]["Enums"]["board_post_type"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          contact_note?: string | null
+          created_at?: string
+          description: string
+          expires_at?: string
+          id?: string
+          is_resolved?: boolean
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["board_post_status"]
+          title: string
+          type?: Database["public"]["Enums"]["board_post_type"]
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          contact_note?: string | null
+          created_at?: string
+          description?: string
+          expires_at?: string
+          id?: string
+          is_resolved?: boolean
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["board_post_status"]
+          title?: string
+          type?: Database["public"]["Enums"]["board_post_type"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      complaints: {
+        Row: {
+          author_id: string
+          created_at: string
+          id: string
+          is_anonymous: boolean
+          manager_reply: string | null
+          message: string
+          replied_at: string | null
+          replied_by: string | null
+          status: Database["public"]["Enums"]["complaint_status"]
+          subject: string
+          type: Database["public"]["Enums"]["complaint_type"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          created_at?: string
+          id?: string
+          is_anonymous?: boolean
+          manager_reply?: string | null
+          message: string
+          replied_at?: string | null
+          replied_by?: string | null
+          status?: Database["public"]["Enums"]["complaint_status"]
+          subject: string
+          type?: Database["public"]["Enums"]["complaint_type"]
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          id?: string
+          is_anonymous?: boolean
+          manager_reply?: string | null
+          message?: string
+          replied_at?: string | null
+          replied_by?: string | null
+          status?: Database["public"]["Enums"]["complaint_status"]
+          subject?: string
+          type?: Database["public"]["Enums"]["complaint_type"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      emergency_contacts: {
+        Row: {
+          address: string | null
+          category: string
+          created_at: string
+          id: string
+          name_en: string
+          name_gu: string
+          name_hi: string
+          phone: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          category: string
+          created_at?: string
+          id?: string
+          name_en: string
+          name_gu: string
+          name_hi: string
+          phone: string
+          sort_order?: number
+        }
+        Update: {
+          address?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          name_en?: string
+          name_gu?: string
+          name_hi?: string
+          phone?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      event_reminders: {
+        Row: {
+          event_id: string
+          sent_at: string
+          window_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          sent_at?: string
+          window_key: string
+        }
+        Update: {
+          event_id?: string
+          sent_at?: string
+          window_key?: string
+        }
+        Relationships: []
+      }
+      import_jobs: {
+        Row: {
+          created_at: string
+          created_by: string
+          created_persons: number
+          error_report: Json
+          filename: string
+          id: string
+          skipped_rows: number
+          total_rows: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          created_persons?: number
+          error_report?: Json
+          filename: string
+          id?: string
+          skipped_rows?: number
+          total_rows: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          created_persons?: number
+          error_report?: Json
+          filename?: string
+          id?: string
+          skipped_rows?: number
+          total_rows?: number
+        }
+        Relationships: []
+      }
       device_tokens: {
         Row: {
           id: string
@@ -1001,6 +1183,14 @@ export type Database = {
         }
         Returns: Json
       }
+      admin_bulk_import_persons: {
+        Args: { p_dry_run?: boolean; p_filename: string; p_rows: Json }
+        Returns: Json
+      }
+      admin_dashboard_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_merge_persons: {
         Args: { p_source_person_id: string; p_target_person_id: string }
         Returns: Json
@@ -1020,6 +1210,10 @@ export type Database = {
         Returns: Json
       }
       approve_member: { Args: { p_profile_id: string }; Returns: Json }
+      claim_imported_person_by_phone: {
+        Args: { p_phone: string }
+        Returns: Json
+      }
       complete_password_change: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -1130,6 +1324,29 @@ export type Database = {
       }
       staff_assign_person_group: {
         Args: { p_group_id: string; p_person_id: string }
+        Returns: Json
+      }
+      staff_list_complaints: {
+        Args: { p_limit?: number }
+        Returns: {
+          author_name: string
+          created_at: string
+          id: string
+          is_anonymous: boolean
+          manager_reply: string | null
+          message: string
+          replied_at: string | null
+          status: Database["public"]["Enums"]["complaint_status"]
+          subject: string
+          type: Database["public"]["Enums"]["complaint_type"]
+        }[]
+      }
+      staff_reply_complaint: {
+        Args: {
+          p_complaint_id: string
+          p_reply?: string
+          p_status: Database["public"]["Enums"]["complaint_status"]
+        }
         Returns: Json
       }
     }

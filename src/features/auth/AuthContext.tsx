@@ -8,6 +8,7 @@ import {
   type ProfileRow,
 } from '@/features/auth/authHooks';
 import { clearOverlays } from '@/lib/overlayStack';
+import { registerDevicePushToken, resetPushRegistrationState } from '@/lib/pushNotifications';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -33,6 +34,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     setProfile(profileData);
+    if (profileData.status === 'approved') {
+      void registerDevicePushToken(profileData.id);
+    }
 
     if (profileData.family_id) {
       const { data: familyData } = await supabase
@@ -110,6 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearOverlays();
     queryClient.clear();
     wipeClientCaches();
+    resetPushRegistrationState();
     setSession(null);
     setProfile(null);
     setFamily(null);

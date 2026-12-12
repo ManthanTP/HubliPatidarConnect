@@ -24,8 +24,12 @@ import {
   useToast,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/authHooks';
+import { AdminActivityVersionTab } from '@/features/staff/AdminActivityVersionTab';
+import { AdminImportExportTab } from '@/features/staff/AdminImportExportTab';
 import { DuplicateCheckTab } from '@/features/staff/DuplicateCheckTab';
 import { PublicContentTab } from '@/features/staff/PublicContentTab';
+import { StaffComplaintsBoardTab } from '@/features/staff/StaffComplaintsBoardTab';
+import { StaffDashboardTab } from '@/features/staff/StaffDashboardTab';
 import { StaffInvitesTab } from '@/features/staff/StaffInvitesTab';
 import { StaffSecuritySettingsTab } from '@/features/staff/StaffSecuritySettingsTab';
 import type { Database } from '@/lib/database.types';
@@ -207,16 +211,28 @@ export function AdminPage() {
             <Link to="/app/groups">{t('groups.title')}</Link>
           </Button>
         </div>
-        <Tabs defaultValue="duplicates">
-          <TabsList>
+        <Tabs defaultValue="dashboard">
+          <TabsList className="flex-wrap">
+            <TabsTrigger value="dashboard">{t('tools.dashboardTab')}</TabsTrigger>
+            <TabsTrigger value="ops">{t('tools.complaintsBoardTab')}</TabsTrigger>
             <TabsTrigger value="duplicates">{t('profile.duplicateTab')}</TabsTrigger>
             <TabsTrigger value="public">{t('events.isPublic')}</TabsTrigger>
+            <TabsTrigger value="export">{t('tools.importExportTab')}</TabsTrigger>
           </TabsList>
+          <TabsContent value="dashboard">
+            <StaffDashboardTab />
+          </TabsContent>
+          <TabsContent value="ops">
+            <StaffComplaintsBoardTab />
+          </TabsContent>
           <TabsContent value="duplicates">
             <DuplicateCheckTab />
           </TabsContent>
           <TabsContent value="public">
             <PublicContentTab />
+          </TabsContent>
+          <TabsContent value="export">
+            <AdminImportExportTab />
           </TabsContent>
         </Tabs>
       </PageTransition>
@@ -247,18 +263,26 @@ export function AdminPage() {
           }}
         />
       ) : (
-        <Tabs defaultValue="pending">
+        <Tabs defaultValue="dashboard">
           <TabsList className="flex-wrap">
+            <TabsTrigger value="dashboard">{t('tools.dashboardTab')}</TabsTrigger>
             <TabsTrigger value="pending">
               {t('admin.pendingTab')} ({pendingMembers.length})
             </TabsTrigger>
             <TabsTrigger value="members">{t('admin.membersTab')}</TabsTrigger>
+            <TabsTrigger value="ops">{t('tools.complaintsBoardTab')}</TabsTrigger>
             <TabsTrigger value="duplicates">{t('profile.duplicateTab')}</TabsTrigger>
             <TabsTrigger value="public">{t('events.isPublic')}</TabsTrigger>
+            <TabsTrigger value="export">{t('tools.importExportTab')}</TabsTrigger>
+            <TabsTrigger value="activity">{t('tools.activityTab')}</TabsTrigger>
             <TabsTrigger value="invites">{t('admin.invitesTab')}</TabsTrigger>
             <TabsTrigger value="reset">{t('admin.resetPasswordTab')}</TabsTrigger>
             <TabsTrigger value="security">{t('admin.securityTab')}</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="dashboard">
+            <StaffDashboardTab />
+          </TabsContent>
 
           <TabsContent value="pending" className="space-y-3">
             {pendingMembers.length === 0 ? (
@@ -438,6 +462,18 @@ export function AdminPage() {
 
           <TabsContent value="public">
             <PublicContentTab />
+          </TabsContent>
+
+          <TabsContent value="ops">
+            <StaffComplaintsBoardTab />
+          </TabsContent>
+
+          <TabsContent value="export">
+            <AdminImportExportTab />
+          </TabsContent>
+
+          <TabsContent value="activity">
+            <AdminActivityVersionTab />
           </TabsContent>
 
           <TabsContent value="security">

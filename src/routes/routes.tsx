@@ -20,10 +20,13 @@ import {
   AppHomePage,
   AppShell,
   BloodDonorsPage,
+  BoardPage,
   BusinessesPage,
   CelebrationsPage,
   ChangePasswordPage,
   CommitteePage,
+  ComplaintsPage,
+  EmergencyPage,
   EventDetailPage,
   EventsPage,
   FamilyApprovalsPage,
@@ -340,6 +343,56 @@ export const routes: RouteRecord[] = [
           <RequireApprovedMember>
             <AppShell>
               <QuickLinksPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/board',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <BoardPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/board/new',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <BoardPage defaultNewOpen />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/complaints',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <ComplaintsPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/complaints/new',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <ComplaintsPage defaultNewOpen />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/emergency',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <EmergencyPage />
             </AppShell>
           </RequireApprovedMember>,
         ),

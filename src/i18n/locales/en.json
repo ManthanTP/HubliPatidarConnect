@@ -373,5 +373,57 @@
     "termsTitle": "Terms of Community Use",
     "androidApk": "Download Android App",
     "installPwaHint": "Web members can also add this site to their home screen or install the Android APK."
+  },
+  "complaints": {
+    "title": "Complaints & Feedback",
+    "newTitle": "Submit Feedback / Complaint",
+    "type": "Category",
+    "subject": "Subject",
+    "message": "Message",
+    "anonymous": "Submit anonymously (hidden from managers)",
+    "submitted": "Submitted successfully",
+    "emptyTitle": "No submissions yet",
+    "emptyDesc": "Your feedback helps improve our community services.",
+    "replyLabel": "Manager Reply"
+  },
+  "board": {
+    "title": "Lost, Found & Help Board",
+    "newPost": "New Board Post",
+    "limitNote": "Up to 3 active posts per member; posts auto-expire after 14 days.",
+    "lost": "Lost",
+    "found": "Found",
+    "help": "Help Needed",
+    "contactNote": "How should members contact you?",
+    "markResolved": "Mark Resolved",
+    "emptyTitle": "No active posts",
+    "emptyDesc": "Community help, lost, and found notices appear here once approved."
+  },
+  "emergency": {
+    "title": "Emergency Contacts",
+    "subtitle": "Cached offline for urgent access even without internet.",
+    "emptyTitle": "No emergency contacts available"
+  },
+  "tools": {
+    "dashboardTab": "Dashboard",
+    "complaintsBoardTab": "Complaints & Board",
+    "importExportTab": "Import, Export & Backup",
+    "activityTab": "Activity & Version",
+    "storageWarning": "Storage usage exceeded 70% threshold — please review media uploads.",
+    "bulkImport": "Bulk Member Import (Excel/CSV)",
+    "downloadTemplate": "Download Template",
+    "dryRun": "Run Dry Check",
+    "confirmImport": "Confirm Import",
+    "exportPdf": "Export PDF Booklet",
+    "exportExcel": "Export Excel",
+    "includeHiddenPhones": "Override: include hidden phones (Admin only)",
+    "downloadBackup": "Download Full Backup ZIP",
+    "mergePersons": "Merge Duplicate Persons",
+    "sourcePerson": "Duplicate (remove)",
+    "targetPerson": "Primary (keep)",
+    "mergeButton": "Merge Records",
+    "auditLogTitle": "Audit Activity Log",
+    "appVersionTitle": "Forced App Version Control",
+    "claimTitle": "Claim Pre-Imported Record",
+    "claimButton": "Claim My Record"
   }
 }

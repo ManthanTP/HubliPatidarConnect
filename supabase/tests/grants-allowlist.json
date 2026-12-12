@@ -12,13 +12,29 @@
       "anon": [],
       "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
     },
+    "board_posts": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "complaints": {
+      "anon": [],
+      "authenticated": ["INSERT", "SELECT"]
+    },
     "device_tokens": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "emergency_contacts": {
       "anon": [],
       "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
     },
     "event_photos": {
       "anon": ["SELECT"],
       "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "event_reminders": {
+      "anon": [],
+      "authenticated": ["SELECT"]
     },
     "events": {
       "anon": ["SELECT"],
@@ -46,6 +62,10 @@
     },
     "health_check": {
       "anon": ["SELECT"],
+      "authenticated": ["SELECT"]
+    },
+    "import_jobs": {
+      "anon": [],
       "authenticated": ["SELECT"]
     },
     "notice_reads": {

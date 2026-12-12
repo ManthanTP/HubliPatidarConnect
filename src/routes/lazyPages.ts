@@ -105,3 +105,12 @@ export const NoticesPage = lazy(() =>
 export const QuickLinksPage = lazy(() =>
   import('@/features/app/QuickLinksPage').then((m) => ({ default: m.QuickLinksPage })),
 );
+export const ComplaintsPage = lazy(() =>
+  import('@/features/complaints/ComplaintsPage').then((m) => ({ default: m.ComplaintsPage })),
+);
+export const BoardPage = lazy(() =>
+  import('@/features/board/BoardPage').then((m) => ({ default: m.BoardPage })),
+);
+export const EmergencyPage = lazy(() =>
+  import('@/features/emergency/EmergencyPage').then((m) => ({ default: m.EmergencyPage })),
+);

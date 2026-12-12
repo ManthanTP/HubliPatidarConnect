@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: Phase 4 complete (Events, gallery, wadi calendar, notices, banners, quick links, full public SSG website, SEO, Lighthouse CI).
+Last updated: Phase 5 complete (Complaints, Lost/Found/Help board, emergency contacts, FCM push & reminders, admin dashboard, bulk import, PDF/Excel export, ZIP backup, merge UI, audit log, app version control).
 
 ## Completed
 
@@ -47,10 +47,17 @@ Last updated: Phase 4 complete (Events, gallery, wadi calendar, notices, banners
 - [x] Full Public Website & SEO: 31 prerendered SSG pages (`/` / `/gu` / `/hi` across Home, About, Events, Event Detail, Gallery, Wadi, Committee, Contact, Download, Privacy, Terms, `/404`), build-time data bake (`scripts/fetch-public-data.mjs`), 10 branded 1200x630 OG PNG images, `Event` / `Place` / `BreadcrumbList` JSON-LD, dynamic `sitemap.xml` + `robots.txt`, Lighthouse CI (`lighthouserc.json` + enabled CI job with `VITE_ALLOW_INDEXING=true` build mode), `docs/SEO.md`
 - [x] Verification: SQL RLS tests (`06_phase4_rls.sql`), Playwright E2E (`phase4-events-wadi-seo.spec.ts`), Vitest ICS/WhatsApp/SEO-length bounds (`ics-and-share.test.ts` — 10 suites, 27 tests pass), Prettier, ESLint (0 warnings), `tsc --noEmit`, 31-page SSG build, and `check:bundle` (`146.43 KB` gzip < `150 KB`) all pass
 
+### Phase 5 (`PHASE 5 DONE`)
+
+- [x] Migration (`20261212000008`): `complaints` (author-or-admin select + manager-safe `staff_list_complaints` RPC masking anonymous authors), `board_posts` (14-day expiry + 3-active-post limit trigger + approval), `emergency_contacts` (seeded Hubballi police/ambulance/KIMS hospital/helplines), `event_reminders`, `import_jobs`, `admin_dashboard_stats()`, `admin_bulk_import_persons()` (max 2000 rows, dry-run validation), `claim_imported_person_by_phone()`, and optional daily `pg_cron` board expiry job
+- [x] Edge Functions: `send-push` (FCM HTTP v1 via `FCM_SERVICE_ACCOUNT` secret + explicit caller verification), `send-event-reminders` (24h & 2h reminders guarded by `event_reminders` PK), and `export-backup` (admin-only ZIP JSON backup excluding auth secrets & `staff_invites.code_hash`)
+- [x] GitHub Actions & Docs: `.github/workflows/weekly-backup.yml` (weekly `pg_dump` artifact) + `docs/RESTORE.md`
+- [x] App & Staff UI: Complaints (`/app/complaints`, `/app/complaints/new`), Lost/Found/Help Board (`/app/board`, `/app/board/new`), offline-cached Emergency Contacts (`/app/emergency`), Capacitor FCM token registration (`pushNotifications.ts`), Claim-by-phone onboarding (`SignupPage`), Staff Dashboard (70% storage usage alert), Complaints & Board moderation tab, Bulk Import dry-run UI, Directory PDF booklet (with offline-unpacked `Poppins-Regular.ttf`, `NotoSansGujarati-Regular.ttf`, `NotoSansDevanagari-Regular.ttf`) & Excel export, Merge Duplicate Persons UI, ZIP Backup button, Audit Log viewer, and Forced App Version editor
+- [x] Verification: SQL RLS tests (`07_phase5_rls.sql`), Playwright E2E (`phase5-complaints-board-import.spec.ts`), PDF Gujarati/Devanagari font test (`pdf-gujarati-fonts.test.ts` — 11 suites, 29 tests pass), Prettier, ESLint (0 warnings), `tsc --noEmit`, 31-page SSG build, and `check:bundle` (`149.00 KB` gzip < `150 KB`) all pass
+
 ## Pending (Next Phases)
 
-- [ ] **Phase 5**: Complaints, lost & found / help board, emergency contacts, FCM push notifications, event reminders, admin tools (dashboard, import, export, backup, activity, app version)
-- [ ] **Phase 6**: Member ID card with QR, PWA enablement, haptics & gestures, welcome tour, load tests, Lighthouse CI, accessibility audit, signed APK release, SEO launch checklist
+- [ ] **Phase 6**: Member ID card with QR, offline cache (`F12`), welcome tour (`F19`), PWA enablement (`F27`), haptics & gestures (`F28`), load test script, security audit, accessibility/dark-light/notch/font-scale polish, signed Android APK guide & release workflow, final `docs/SETUP.md`, `docs/TEST_PLAN.md`, `docs/KNOWN_GAPS.md`
 
 ## Manual Steps Required At End
 

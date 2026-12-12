@@ -106,6 +106,21 @@ BEGIN
       WHEN 'quick_links' THEN
         v_allowed_anon := ARRAY[]::text[];
         v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'complaints' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['INSERT', 'SELECT'];
+      WHEN 'board_posts' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'emergency_contacts' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'event_reminders' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['SELECT'];
+      WHEN 'import_jobs' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['SELECT'];
       ELSE
         RAISE EXCEPTION 'Table public.% is not in the grants allowlist (supabase/tests/01_grants_and_rls.sql)', v_table.tablename;
     END CASE;

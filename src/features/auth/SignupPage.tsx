@@ -25,10 +25,10 @@ import { supabase } from '@/lib/supabase';
 
 const signupSchema = z
   .object({
-    mode: z.enum(['new', 'join']),
+    mode: z.enum(['new', 'join', 'claim']),
     familyName: z.string().trim().optional(),
     familyCode: z.string().trim().optional(),
-    fullName: z.string().trim().min(2, { error: 'invalidFullName' }),
+    fullName: z.string().trim().optional(),
     fullNameLocal: z.string().trim().optional(),
     phone: z
       .string()
@@ -39,6 +39,13 @@ const signupSchema = z
     password: z.string().min(8, { error: 'invalidPassword' }),
   })
   .superRefine((val, ctx) => {
+    if (val.mode !== 'claim' && (!val.fullName || val.fullName.trim().length < 2)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['fullName'],
+        message: 'invalidFullName',
+      });
+    }
     if (val.mode === 'new' && (!val.familyName || val.familyName.trim().length < 2)) {
       ctx.addIssue({
         code: 'custom',
@@ -64,7 +71,7 @@ export function SignupPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user, refreshProfile } = useAuth();
-  const [mode, setMode] = useState<'new' | 'join'>('new');
+  const [mode, setMode] = useState<'new' | 'join' | 'claim'>('new');
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -88,7 +95,7 @@ export function SignupPage() {
   });
 
   const handleModeChange = (nextMode: string) => {
-    const resolved = nextMode === 'join' ? 'join' : 'new';
+    const resolved = nextMode === 'join' ? 'join' : nextMode === 'claim' ? 'claim' : 'new';
     setMode(resolved);
     setValue('mode', resolved);
     setServerError(null);
@@ -128,7 +135,20 @@ export function SignupPage() {
     if (values.mode === 'new') {
       const { error: rpcError } = await supabase.rpc('create_family_signup', {
         p_family_name: values.familyName?.trim() ?? '',
-        p_full_name: values.fullName.trim(),
+        p_full_name: values.fullName?.trim() ?? '',
+        p_phone: values.phone.trim(),
+        p_email: trimmedEmail.length > 0 ? trimmedEmail : undefined,
+        p_full_name_local: values.fullNameLocal?.trim() || undefined,
+        p_gender: values.gender,
+      });
+      if (rpcError) {
+        setServerError(rpcError.message);
+        return;
+      }
+    } else if (values.mode === 'join') {
+      const { error: rpcError } = await supabase.rpc('join_family', {
+        p_family_code: values.familyCode?.trim().toUpperCase() ?? '',
+        p_full_name: values.fullName?.trim() ?? '',
         p_phone: values.phone.trim(),
         p_email: trimmedEmail.length > 0 ? trimmedEmail : undefined,
         p_full_name_local: values.fullNameLocal?.trim() || undefined,
@@ -139,13 +159,8 @@ export function SignupPage() {
         return;
       }
     } else {
-      const { error: rpcError } = await supabase.rpc('join_family', {
-        p_family_code: values.familyCode?.trim().toUpperCase() ?? '',
-        p_full_name: values.fullName.trim(),
+      const { error: rpcError } = await supabase.rpc('claim_imported_person_by_phone', {
         p_phone: values.phone.trim(),
-        p_email: trimmedEmail.length > 0 ? trimmedEmail : undefined,
-        p_full_name_local: values.fullNameLocal?.trim() || undefined,
-        p_gender: values.gender,
       });
       if (rpcError) {
         setServerError(rpcError.message);
@@ -181,9 +196,10 @@ export function SignupPage() {
 
           <CardContent>
             <Tabs value={mode} onValueChange={handleModeChange} className="mb-5">
-              <TabsList>
+              <TabsList className="flex-wrap">
                 <TabsTrigger value="new">{t('auth.tabNewFamily')}</TabsTrigger>
                 <TabsTrigger value="join">{t('auth.tabJoinFamily')}</TabsTrigger>
+                <TabsTrigger value="claim">{t('tools.claimButton')}</TabsTrigger>
               </TabsList>
             </Tabs>
 
@@ -201,27 +217,31 @@ export function SignupPage() {
                   error={errors.familyName ? t('auth.invalidFamilyName') : undefined}
                   {...register('familyName')}
                 />
-              ) : (
+              ) : mode === 'join' ? (
                 <Input
                   label={t('auth.familyCodeLabel')}
                   placeholder={t('auth.familyCodePlaceholder')}
                   error={errors.familyCode ? t('auth.invalidFamilyCode') : undefined}
                   {...register('familyCode')}
                 />
-              )}
+              ) : null}
 
-              <Input
-                label={t('auth.fullNameLabel')}
-                placeholder={t('auth.fullNamePlaceholder')}
-                error={errors.fullName ? t('auth.invalidFullName') : undefined}
-                {...register('fullName')}
-              />
+              {mode !== 'claim' ? (
+                <>
+                  <Input
+                    label={t('auth.fullNameLabel')}
+                    placeholder={t('auth.fullNamePlaceholder')}
+                    error={errors.fullName ? t('auth.invalidFullName') : undefined}
+                    {...register('fullName')}
+                  />
 
-              <Input
-                label={t('auth.fullNameLocalLabel')}
-                placeholder={t('auth.fullNameLocalPlaceholder')}
-                {...register('fullNameLocal')}
-              />
+                  <Input
+                    label={t('auth.fullNameLocalLabel')}
+                    placeholder={t('auth.fullNameLocalPlaceholder')}
+                    {...register('fullNameLocal')}
+                  />
+                </>
+              ) : null}
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
