@@ -64,7 +64,7 @@ DROP TRIGGER IF EXISTS trg_audit_family_edit_requests ON public.family_edit_requ
 CREATE TRIGGER trg_audit_family_edit_requests
   AFTER INSERT OR UPDATE OR DELETE ON public.family_edit_requests
   FOR EACH ROW
-  EXECUTE FUNCTION public.log_audit_event();
+  EXECUTE FUNCTION public.audit_table_changes();
 
 -- 2. RPC: Family Head or Admin adds a new person node to the family (creates persons + person_contacts + person_private atomically)
 CREATE OR REPLACE FUNCTION public.add_family_person(
@@ -188,7 +188,7 @@ BEGIN
     NULLIF(trim(COALESCE(p_notes, '')), '')
   );
 
-  INSERT INTO public.audit_log (actor_id, action, table_name, record_id, details)
+  INSERT INTO public.audit_log (actor_id, action, entity, entity_id, after)
   VALUES (
     v_uid,
     'add_family_person',
@@ -253,7 +253,7 @@ BEGIN
       reviewed_at = now()
   WHERE id = p_request_id;
 
-  INSERT INTO public.audit_log (actor_id, action, table_name, record_id, details)
+  INSERT INTO public.audit_log (actor_id, action, entity, entity_id, after)
   VALUES (
     v_uid,
     'review_family_edit_request',

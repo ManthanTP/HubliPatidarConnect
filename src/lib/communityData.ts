@@ -24,6 +24,12 @@ export function getLocalizedName(
   return item.name_en;
 }
 
+export function getLocalizedTriple(en: string, gu: string, hi: string, lang: string): string {
+  if (lang.startsWith('gu')) return gu || en;
+  if (lang.startsWith('hi')) return hi || en;
+  return en;
+}
+
 export function cleanPhoneDigits(phone: string | null | undefined): string {
   if (!phone) return '';
   return phone.replace(/\D/g, '');

@@ -317,5 +317,61 @@
     "today": "आज",
     "inDays": "{{count}} दिनों में",
     "noCelebrations": "अगले 30 दिनों में कोई जन्मदिन या सालगिरह नहीं है"
+  },
+  "events": {
+    "title": "समाज कार्यक्रम",
+    "upcoming": "आगामी",
+    "past": "पिछले",
+    "galleryTitle": "समाज फोटो गैलरी",
+    "addEvent": "कार्यक्रम जोड़ें",
+    "venue": "स्थान",
+    "startsAt": "प्रारंभ तिथि और समय",
+    "endsAt": "समाप्ति तिथि और समय",
+    "isPublic": "सार्वजनिक वेबसाइट पर दिखाएं",
+    "addToCalendar": "कैलेंडर में जोड़ें (.ics)",
+    "shareWhatsapp": "WhatsApp पर साझा करें",
+    "uploadPhoto": "फ़ोटो अपलोड करें",
+    "photoLimitNotice": "प्रति कार्यक्रम अधिकतम 40 फ़ोटो।",
+    "noEvents": "इस सूची में कोई कार्यक्रम नहीं है",
+    "noPhotos": "अभी तक कोई फ़ोटो नहीं है",
+    "downloadPhoto": "डाउनलोड"
+  },
+  "wadi": {
+    "title": "समाज वाडी कैलेंडर",
+    "rulesTitle": "वाडी नियम और दरें",
+    "contactBanner": "बुकिंग के लिए वाडी प्रबंधक से संपर्क करें",
+    "free": "उपलब्ध",
+    "booked": "बुक",
+    "unavailable": "अनुपलब्ध",
+    "reasonLabel": "कारण / कार्यक्रम नाम",
+    "saveDate": "तिथि स्थिति अपडेट करें",
+    "noBookingNote": "ऑनलाइन बुकिंग बंद है — कृपया वाडी प्रबंधक को कॉल या WhatsApp करें।"
+  },
+  "notices": {
+    "title": "सूचना पट्ट",
+    "addNotice": "सूचना जोड़ें",
+    "pinned": "पिन की गई",
+    "markRead": "पढ़ा गया",
+    "readCount": "{{reads}} / {{total}} ने पढ़ा ({{percent}}%)",
+    "noNotices": "अभी कोई सूचना नहीं है"
+  },
+  "links": {
+    "title": "त्वरित लिंक",
+    "addLink": "लिंक जोड़ें",
+    "urlLabel": "URL (https://...)",
+    "categoryLabel": "श्रेणी",
+    "noLinks": "अभी कोई त्वरित लिंक नहीं है"
+  },
+  "publicSite": {
+    "eventsTitle": "सार्वजनिक समाज कार्यक्रम",
+    "galleryTitle": "समुदाय गैलरी",
+    "wadiTitle": "समाज वाडी जानकारी और नियम",
+    "committeeTitle": "समाज समिति और पदाधिकारी",
+    "contactTitle": "हुबली पाटीदार समाज संपर्क",
+    "downloadTitle": "हुबली पाटीदार कनेक्ट डाउनलोड करें",
+    "privacyTitle": "गोपनीयता नीति",
+    "termsTitle": "समुदाय उपयोग की शर्तें",
+    "androidApk": "एंड्रॉइड ऐप डाउनलोड करें",
+    "installPwaHint": "वेब सदस्य इसे होम स्क्रीन पर जोड़ सकते हैं या Android ऐप डाउनलोड कर सकते हैं।"
   }
 }

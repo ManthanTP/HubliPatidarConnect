@@ -1,7 +1,19 @@
 import { Suspense, type ReactNode } from 'react';
 import type { RouteRecord } from 'vite-react-ssg';
 import { App } from '@/App';
-import { PublicAboutPage, PublicHomePage } from '@/features/public/PublicPages';
+import {
+  PublicAboutPage,
+  PublicCmsPage,
+  PublicCommitteePage,
+  PublicContactPage,
+  PublicDownloadPage,
+  PublicEventDetailPage,
+  PublicEventsPage,
+  PublicGalleryPage,
+  PublicHomePage,
+  PublicWadiPage,
+} from '@/features/public/PublicPages';
+import { PUBLIC_SITE_DATA } from '@/lib/publicData';
 import { STAFF_ROUTE_SEGMENT } from '@/lib/staffConfig';
 import {
   AdminPage,
@@ -12,17 +24,22 @@ import {
   CelebrationsPage,
   ChangePasswordPage,
   CommitteePage,
+  EventDetailPage,
+  EventsPage,
   FamilyApprovalsPage,
   FamilyTreePage,
+  GalleryPage,
   GroupsPage,
   HealthPage,
   LoginPage,
   MemberDetailPage,
   MembersPage,
+  NoticesPage,
   PendingPage,
   PrivateProviders,
   ProfilePage,
   PublicOnlyRoute,
+  QuickLinksPage,
   RejectedPage,
   RequireApprovedMember,
   RequireRole,
@@ -32,6 +49,8 @@ import {
   SettingsPage,
   SignupPage,
   SuspendedPage,
+  WadiCalendarPage,
+  WadiRulesPage,
 } from '@/routes/lazyPages';
 import { NotFoundPage } from '@/routes/NotFoundPage';
 
@@ -55,11 +74,26 @@ export const routes: RouteRecord[] = [
     element: <App />,
     children: [
       { index: true, element: <PublicHomePage lang="en" /> },
-      { path: 'about', element: <PublicAboutPage lang="en" /> },
-      { path: 'gu', element: <PublicHomePage lang="gu" /> },
-      { path: 'gu/about', element: <PublicAboutPage lang="gu" /> },
-      { path: 'hi', element: <PublicHomePage lang="hi" /> },
-      { path: 'hi/about', element: <PublicAboutPage lang="hi" /> },
+      ...(['en', 'gu', 'hi'] as const).flatMap((lang): RouteRecord[] => {
+        const prefix = lang === 'en' ? '' : `${lang}/`;
+        return [
+          ...(lang === 'en' ? [] : [{ path: lang, element: <PublicHomePage lang={lang} /> }]),
+          { path: `${prefix}about`, element: <PublicAboutPage lang={lang} /> },
+          { path: `${prefix}events`, element: <PublicEventsPage lang={lang} /> },
+          {
+            path: `${prefix}events/:slug`,
+            element: <PublicEventDetailPage lang={lang} />,
+            getStaticPaths: () => PUBLIC_SITE_DATA.events.map((ev) => `${prefix}events/${ev.slug}`),
+          },
+          { path: `${prefix}gallery`, element: <PublicGalleryPage lang={lang} /> },
+          { path: `${prefix}wadi`, element: <PublicWadiPage lang={lang} /> },
+          { path: `${prefix}committee`, element: <PublicCommitteePage lang={lang} /> },
+          { path: `${prefix}contact`, element: <PublicContactPage lang={lang} /> },
+          { path: `${prefix}download`, element: <PublicDownloadPage lang={lang} /> },
+          { path: `${prefix}privacy`, element: <PublicCmsPage lang={lang} slug="privacy" /> },
+          { path: `${prefix}terms`, element: <PublicCmsPage lang={lang} slug="terms" /> },
+        ];
+      }),
 
       {
         path: 'login',
@@ -245,7 +279,67 @@ export const routes: RouteRecord[] = [
         element: withPrivateProviders(
           <RequireApprovedMember>
             <AppShell>
-              <AppHomePage />
+              <EventsPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/events/:id',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <EventDetailPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/gallery',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <GalleryPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/wadi',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <WadiCalendarPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/wadi/rules',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <WadiRulesPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/notices',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <NoticesPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/links',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <QuickLinksPage />
             </AppShell>
           </RequireApprovedMember>,
         ),

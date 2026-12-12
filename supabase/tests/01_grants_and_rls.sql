@@ -82,6 +82,30 @@ BEGIN
       WHEN 'family_edit_requests' THEN
         v_allowed_anon := ARRAY[]::text[];
         v_allowed_auth := ARRAY['INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'events' THEN
+        v_allowed_anon := ARRAY['SELECT'];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'event_photos' THEN
+        v_allowed_anon := ARRAY['SELECT'];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'pages' THEN
+        v_allowed_anon := ARRAY['SELECT'];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'wadi_dates' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'notices' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'notice_reads' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT'];
+      WHEN 'banners' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'quick_links' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
       ELSE
         RAISE EXCEPTION 'Table public.% is not in the grants allowlist (supabase/tests/01_grants_and_rls.sql)', v_table.tablename;
     END CASE;

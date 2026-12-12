@@ -25,6 +25,7 @@ import {
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/authHooks';
 import { DuplicateCheckTab } from '@/features/staff/DuplicateCheckTab';
+import { PublicContentTab } from '@/features/staff/PublicContentTab';
 import { StaffInvitesTab } from '@/features/staff/StaffInvitesTab';
 import { StaffSecuritySettingsTab } from '@/features/staff/StaffSecuritySettingsTab';
 import type { Database } from '@/lib/database.types';
@@ -209,9 +210,13 @@ export function AdminPage() {
         <Tabs defaultValue="duplicates">
           <TabsList>
             <TabsTrigger value="duplicates">{t('profile.duplicateTab')}</TabsTrigger>
+            <TabsTrigger value="public">{t('events.isPublic')}</TabsTrigger>
           </TabsList>
           <TabsContent value="duplicates">
             <DuplicateCheckTab />
+          </TabsContent>
+          <TabsContent value="public">
+            <PublicContentTab />
           </TabsContent>
         </Tabs>
       </PageTransition>
@@ -249,6 +254,7 @@ export function AdminPage() {
             </TabsTrigger>
             <TabsTrigger value="members">{t('admin.membersTab')}</TabsTrigger>
             <TabsTrigger value="duplicates">{t('profile.duplicateTab')}</TabsTrigger>
+            <TabsTrigger value="public">{t('events.isPublic')}</TabsTrigger>
             <TabsTrigger value="invites">{t('admin.invitesTab')}</TabsTrigger>
             <TabsTrigger value="reset">{t('admin.resetPasswordTab')}</TabsTrigger>
             <TabsTrigger value="security">{t('admin.securityTab')}</TabsTrigger>
@@ -428,6 +434,10 @@ export function AdminPage() {
 
           <TabsContent value="duplicates">
             <DuplicateCheckTab />
+          </TabsContent>
+
+          <TabsContent value="public">
+            <PublicContentTab />
           </TabsContent>
 
           <TabsContent value="security">

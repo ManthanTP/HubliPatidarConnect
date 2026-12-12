@@ -84,3 +84,24 @@ export const FamilyTreePage = lazy(() =>
 export const CelebrationsPage = lazy(() =>
   import('@/features/family/CelebrationsPage').then((m) => ({ default: m.CelebrationsPage })),
 );
+export const EventsPage = lazy(() =>
+  import('@/features/events/EventsPage').then((m) => ({ default: m.EventsPage })),
+);
+export const EventDetailPage = lazy(() =>
+  import('@/features/events/EventDetailPage').then((m) => ({ default: m.EventDetailPage })),
+);
+export const GalleryPage = lazy(() =>
+  import('@/features/events/GalleryPage').then((m) => ({ default: m.GalleryPage })),
+);
+export const WadiCalendarPage = lazy(() =>
+  import('@/features/wadi/WadiCalendarPage').then((m) => ({ default: m.WadiCalendarPage })),
+);
+export const WadiRulesPage = lazy(() =>
+  import('@/features/wadi/WadiRulesPage').then((m) => ({ default: m.WadiRulesPage })),
+);
+export const NoticesPage = lazy(() =>
+  import('@/features/notices/NoticesPage').then((m) => ({ default: m.NoticesPage })),
+);
+export const QuickLinksPage = lazy(() =>
+  import('@/features/app/QuickLinksPage').then((m) => ({ default: m.QuickLinksPage })),
+);

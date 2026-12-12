@@ -317,5 +317,61 @@
     "today": "આજે",
     "inDays": "{{count}} દિવસમાં",
     "noCelebrations": "આગામી ૩૦ દિવસમાં કોઈ જન્મદિવસ કે તિથિ નથી"
+  },
+  "events": {
+    "title": "સમાજ કાર્યક્રમો",
+    "upcoming": "આગામી",
+    "past": "પૂર્ણ થયેલ",
+    "galleryTitle": "સમાજ ફોટો ગેલેરી",
+    "addEvent": "કાર્યક્રમ ઉમેરો",
+    "venue": "સ્થળ",
+    "startsAt": "શરૂ થવાની તારીખ અને સમય",
+    "endsAt": "સમાપ્તિ તારીખ અને સમય",
+    "isPublic": "જાહેર વેબસાઇટ પર દર્શાવો",
+    "addToCalendar": "કેલેન્ડરમાં ઉમેરો (.ics)",
+    "shareWhatsapp": "WhatsApp પર શેર કરો",
+    "uploadPhoto": "ફોટો અપલોડ કરો",
+    "photoLimitNotice": "દરેક કાર્યક્રમ માટે મહત્તમ ૪૦ ફોટા.",
+    "noEvents": "આ યાદીમાં કોઈ કાર્યક્રમ નથી",
+    "noPhotos": "હજી સુધી કોઈ ફોટો નથી",
+    "downloadPhoto": "ડાઉનલોડ"
+  },
+  "wadi": {
+    "title": "સમાજ વાડી કેલેન્ડર",
+    "rulesTitle": "વાડી નિયમો અને દરો",
+    "contactBanner": "બુકિંગ માટે વાડી મેનેજરનો સંપર્ક કરો",
+    "free": "ખાલી",
+    "booked": "બુક કરેલ",
+    "unavailable": "અનુપલબ્ધ",
+    "reasonLabel": "કારણ / કાર્યક્રમનું નામ",
+    "saveDate": "તારીખ સ્થિતિ અપડેટ કરો",
+    "noBookingNote": "ઓનલાઈન બુકિંગ ઉપલબ્ધ નથી — કૃપા કરીને વાડી મેનેજરને કોલ કે WhatsApp કરો."
+  },
+  "notices": {
+    "title": "સૂચના બોર્ડ",
+    "addNotice": "સૂચના ઉમેરો",
+    "pinned": "પિન કરેલ",
+    "markRead": "વાંચેલ",
+    "readCount": "{{reads}} / {{total}} વાંચ્યું ({{percent}}%)",
+    "noNotices": "હજી કોઈ સૂચના નથી"
+  },
+  "links": {
+    "title": "ઝડપી લિંક્સ",
+    "addLink": "લિંક ઉમેરો",
+    "urlLabel": "URL (https://...)",
+    "categoryLabel": "શ્રેણી",
+    "noLinks": "હજી કોઈ ઝડપી લિંક નથી"
+  },
+  "publicSite": {
+    "eventsTitle": "જાહેર સમાજ કાર્યક્રમો",
+    "galleryTitle": "સમુદાય ગેલેરી",
+    "wadiTitle": "સમાજ વાડી માહિતી અને નિયમો",
+    "committeeTitle": "સમાજ સમિતિ અને હોદ્દેદારો",
+    "contactTitle": "હુબલી પાટીદાર સમાજ સંપર્ક",
+    "downloadTitle": "હુબલી પાટીદાર કનેક્ટ ડાઉનલોડ કરો",
+    "privacyTitle": "ગોપનીયતા નીતિ",
+    "termsTitle": "સમુદાય ઉપયોગની શરતો",
+    "androidApk": "એન્ડ્રોઇડ એપ ડાઉનલોડ કરો",
+    "installPwaHint": "વેબ સભ્યો આ સાઇટ હોમ સ્ક્રીન પર ઉમેરી શકે છે અથવા Android એપ ડાઉનલોડ કરી શકે છે."
   }
 }

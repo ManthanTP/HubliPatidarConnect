@@ -95,6 +95,46 @@ export type Database = {
         }
         Relationships: []
       }
+      banners: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          id: string
+          image_url: string | null
+          is_active: boolean
+          starts_at: string
+          text_en: string
+          text_gu: string
+          text_hi: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          starts_at: string
+          text_en: string
+          text_gu: string
+          text_hi: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          starts_at?: string
+          text_en?: string
+          text_gu?: string
+          text_hi?: string
+        }
+        Relationships: []
+      }
       device_tokens: {
         Row: {
           id: string
@@ -166,6 +206,101 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      event_photos: {
+        Row: {
+          caption: string | null
+          created_at: string
+          event_id: string
+          id: string
+          is_public: boolean
+          photo_url: string
+          sort_order: number
+          thumbnail_url: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          event_id: string
+          id?: string
+          is_public?: boolean
+          photo_url: string
+          sort_order?: number
+          thumbnail_url: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          event_id?: string
+          id?: string
+          is_public?: boolean
+          photo_url?: string
+          sort_order?: number
+          thumbnail_url?: string
+          uploaded_by?: string | null
+        }
+        Relationships: []
+      }
+      events: {
+        Row: {
+          cover_url: string | null
+          created_at: string
+          created_by: string | null
+          description_en: string
+          description_gu: string
+          description_hi: string
+          ends_at: string | null
+          id: string
+          is_public: boolean
+          slug: string
+          starts_at: string
+          title_en: string
+          title_gu: string
+          title_hi: string
+          updated_at: string
+          venue: string
+        }
+        ComputedFields: never
+        Insert: {
+          cover_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          description_en?: string
+          description_gu?: string
+          description_hi?: string
+          ends_at?: string | null
+          id?: string
+          is_public?: boolean
+          slug: string
+          starts_at: string
+          title_en: string
+          title_gu: string
+          title_hi: string
+          updated_at?: string
+          venue: string
+        }
+        Update: {
+          cover_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          description_en?: string
+          description_gu?: string
+          description_hi?: string
+          ends_at?: string | null
+          id?: string
+          is_public?: boolean
+          slug?: string
+          starts_at?: string
+          title_en?: string
+          title_gu?: string
+          title_hi?: string
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: []
       }
       family_edit_requests: {
         Row: {
@@ -334,6 +469,111 @@ export type Database = {
           checked_at?: string
           id?: number
           status?: string
+        }
+        Relationships: []
+      }
+      notice_reads: {
+        Row: {
+          notice_id: string
+          profile_id: string
+          read_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          notice_id: string
+          profile_id: string
+          read_at?: string
+        }
+        Update: {
+          notice_id?: string
+          profile_id?: string
+          read_at?: string
+        }
+        Relationships: []
+      }
+      notices: {
+        Row: {
+          body_en: string
+          body_gu: string
+          body_hi: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          pinned: boolean
+          title_en: string
+          title_gu: string
+          title_hi: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body_en: string
+          body_gu: string
+          body_hi: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          pinned?: boolean
+          title_en: string
+          title_gu: string
+          title_hi: string
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string
+          body_gu?: string
+          body_hi?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          pinned?: boolean
+          title_en?: string
+          title_gu?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pages: {
+        Row: {
+          body_en: string
+          body_gu: string
+          body_hi: string
+          is_public: boolean
+          slug: string
+          title_en: string
+          title_gu: string
+          title_hi: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body_en: string
+          body_gu: string
+          body_hi: string
+          is_public?: boolean
+          slug: string
+          title_en: string
+          title_gu: string
+          title_hi: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          body_en?: string
+          body_gu?: string
+          body_hi?: string
+          is_public?: boolean
+          slug?: string
+          title_en?: string
+          title_gu?: string
+          title_hi?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
@@ -668,6 +908,71 @@ export type Database = {
         }
         Relationships: []
       }
+      quick_links: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          is_active: boolean
+          sort_order: number
+          title_en: string
+          title_gu: string
+          title_hi: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          sort_order?: number
+          title_en: string
+          title_gu: string
+          title_hi: string
+          url: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          sort_order?: number
+          title_en?: string
+          title_gu?: string
+          title_hi?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      wadi_dates: {
+        Row: {
+          date: string
+          event_name: string | null
+          reason: string | null
+          status: Database["public"]["Enums"]["wadi_status"]
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          date: string
+          event_name?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["wadi_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          date?: string
+          event_name?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["wadi_status"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -742,6 +1047,29 @@ export type Database = {
           name_similarity: number
           person_id: string
           phone_match: boolean
+        }[]
+      }
+      get_notice_read_stats: {
+        Args: { p_notice_id: string }
+        Returns: {
+          read_percent: number
+          total_approved_members: number
+          total_reads: number
+        }[]
+      }
+      get_public_committee: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          group_id: string
+          group_name_en: string
+          group_name_gu: string
+          group_name_hi: string
+          id: string
+          person_name: string
+          post_title: string
+          sort_order: number
+          term_end: string | null
+          term_start: string | null
         }[]
       }
       get_upcoming_celebrations: {

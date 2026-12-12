@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: Phase 3 complete (Family tree, edit requests, private data isolation, birthdays & anniversaries).
+Last updated: Phase 4 complete (Events, gallery, wadi calendar, notices, banners, quick links, full public SSG website, SEO, Lighthouse CI).
 
 ## Completed
 
@@ -39,9 +39,16 @@ Last updated: Phase 3 complete (Family tree, edit requests, private data isolati
 - [x] Birthdays & Anniversaries (`/app/celebrations`): upcoming 30-day Samaj celebrations displaying names and dates only
 - [x] Verification: SQL RLS privacy isolation test (`05_phase3_rls.sql`), 300-node unit benchmark (`family-tree-layout.test.ts`), Playwright E2E + light/dark screenshots (`phase3-family-tree.spec.ts`), Prettier, ESLint (0 warnings), `tsc --noEmit`, 9 Vitest suites (24 tests), Vite SSG build, and `check:bundle` (`139.68 KB` gzip < `150 KB`) all pass
 
+### Phase 4 (`PHASE 4 DONE`)
+
+- [x] Migration (`20261212000007`): `events`, `event_photos` (trigger enforcing 40-photo cap), `wadi_dates`, `notices`, `notice_reads`, `banners`, `quick_links`, `pages` (seeded `wadi-rules`, `privacy`, `terms`), `event-photos` storage bucket, `get_public_committee()`, `get_notice_read_stats()`, extended `search_all()` (`en`/`gu`/`hi`), explicit `GRANT`s, RLS, and audit triggers
+- [x] Edge Function `trigger-deploy-hook` (`DEPLOY_HOOK_URL` secret, explicit `auth.getUser(token)` + manager/admin role check) + nightly `.github/workflows/nightly-rebuild.yml`
+- [x] App UI: Events (`/app/events` Upcoming & Past tabs, `.ics` with 1-day VALARM, WhatsApp share, `is_public` toggle), Event Gallery + Year Gallery (`/app/gallery`, 40-photo cap, 1600px + 400px thumb WebP upload, lightbox zoom/nav), Wadi Calendar (`/app/wadi` with hatch pattern for `unavailable`, manager call/WhatsApp banner, `.ics`, manager updates, `/app/wadi/rules`), Notices (`/app/notices` + read tracking + read percentage), Quick Links (`/app/links`), Festival Banners (`BannerStrip`), Staff `Public & Banners` tab
+- [x] Full Public Website & SEO: 31 prerendered SSG pages (`/` / `/gu` / `/hi` across Home, About, Events, Event Detail, Gallery, Wadi, Committee, Contact, Download, Privacy, Terms, `/404`), build-time data bake (`scripts/fetch-public-data.mjs`), 10 branded 1200x630 OG PNG images, `Event` / `Place` / `BreadcrumbList` JSON-LD, dynamic `sitemap.xml` + `robots.txt`, Lighthouse CI (`lighthouserc.json` + enabled CI job with `VITE_ALLOW_INDEXING=true` build mode), `docs/SEO.md`
+- [x] Verification: SQL RLS tests (`06_phase4_rls.sql`), Playwright E2E (`phase4-events-wadi-seo.spec.ts`), Vitest ICS/WhatsApp/SEO-length bounds (`ics-and-share.test.ts` — 10 suites, 27 tests pass), Prettier, ESLint (0 warnings), `tsc --noEmit`, 31-page SSG build, and `check:bundle` (`146.43 KB` gzip < `150 KB`) all pass
+
 ## Pending (Next Phases)
 
-- [ ] **Phase 4**: Events, gallery, wadi calendar, notices, banners, quick links, editable pages, public content sync, launch indexing switch (`VITE_ALLOW_INDEXING=true`)
 - [ ] **Phase 5**: Complaints, lost & found / help board, emergency contacts, FCM push notifications, event reminders, admin tools (dashboard, import, export, backup, activity, app version)
 - [ ] **Phase 6**: Member ID card with QR, PWA enablement, haptics & gestures, welcome tour, load tests, Lighthouse CI, accessibility audit, signed APK release, SEO launch checklist
 

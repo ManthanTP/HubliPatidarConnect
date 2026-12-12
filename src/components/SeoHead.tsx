@@ -15,6 +15,9 @@ interface SeoHeadProps {
   description?: string;
   lang?: SupportedLanguage;
   publicPage?: PublicPageKey;
+  subSlug?: string;
+  ogImageUrl?: string;
+  extraJsonLd?: Record<string, unknown>[];
   noindex?: boolean;
 }
 
@@ -23,6 +26,9 @@ export function SeoHead({
   description,
   lang = 'en',
   publicPage,
+  subSlug,
+  ogImageUrl,
+  extraJsonLd,
   noindex = false,
 }: SeoHeadProps) {
   const allowIndexing = isIndexingAllowed();
@@ -35,7 +41,9 @@ export function SeoHead({
     description ?? resolvedSeo?.description ?? 'Hubli Patidar Samaj Community Platform';
 
   const siteUrl = getSiteUrl();
-  const canonicalUrl = publicPage ? `${siteUrl}${getPublicPath(publicPage, lang)}` : null;
+  const canonicalUrl = publicPage ? `${siteUrl}${getPublicPath(publicPage, lang, subSlug)}` : null;
+  const resolvedOgImage =
+    ogImageUrl ?? (publicPage ? `${siteUrl}/og/${publicPage}.png` : `${siteUrl}/icon-512.png`);
 
   return (
     <Head>
@@ -52,7 +60,7 @@ export function SeoHead({
               key={altLang}
               rel="alternate"
               hrefLang={altLang}
-              href={`${siteUrl}${getPublicPath(publicPage, altLang)}`}
+              href={`${siteUrl}${getPublicPath(publicPage, altLang, subSlug)}`}
             />
           ))
         : null}
@@ -60,7 +68,7 @@ export function SeoHead({
         <link
           rel="alternate"
           hrefLang="x-default"
-          href={`${siteUrl}${getPublicPath(publicPage, 'en')}`}
+          href={`${siteUrl}${getPublicPath(publicPage, 'en', subSlug)}`}
         />
       ) : null}
 
@@ -68,8 +76,11 @@ export function SeoHead({
       {publicPage ? <meta property="og:description" content={resolvedDesc} /> : null}
       {publicPage ? <meta property="og:type" content="website" /> : null}
       {canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
-      {publicPage ? <meta property="og:image" content={`${siteUrl}/icon-512.png`} /> : null}
-      {publicPage ? <meta name="twitter:card" content="summary" /> : null}
+      {publicPage ? <meta property="og:image" content={resolvedOgImage} /> : null}
+      {publicPage ? <meta property="og:image:width" content="1200" /> : null}
+      {publicPage ? <meta property="og:image:height" content="630" /> : null}
+      {publicPage ? <meta name="twitter:card" content="summary_large_image" /> : null}
+      {publicPage ? <meta name="twitter:image" content={resolvedOgImage} /> : null}
 
       {publicPage ? (
         <script type="application/ld+json">
@@ -79,6 +90,13 @@ export function SeoHead({
       {publicPage ? (
         <script type="application/ld+json">{JSON.stringify(buildWebsiteJsonLd(siteUrl))}</script>
       ) : null}
+      {publicPage && extraJsonLd
+        ? extraJsonLd.map((schema, idx) => (
+            <script key={idx} type="application/ld+json">
+              {JSON.stringify(schema)}
+            </script>
+          ))
+        : null}
     </Head>
   );
 }

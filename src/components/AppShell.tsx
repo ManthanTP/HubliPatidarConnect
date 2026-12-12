@@ -1,10 +1,13 @@
 import { Browser } from '@capacitor/browser';
 import {
+  Bell,
   Building2,
   Cake,
   Calendar,
   Droplet,
   Home,
+  Image,
+  Link2,
   LogOut,
   Menu,
   Search,
@@ -47,6 +50,10 @@ const PRIMARY_TABS: NavItem[] = [
 
 const SECONDARY_NAV: NavItem[] = [
   { to: '/app/search', labelKey: 'nav.search', icon: Search },
+  { to: '/app/wadi', labelKey: 'modules.wadiCalendar', icon: Calendar },
+  { to: '/app/notices', labelKey: 'modules.notices', icon: Bell },
+  { to: '/app/gallery', labelKey: 'events.galleryTitle', icon: Image },
+  { to: '/app/links', labelKey: 'links.title', icon: Link2 },
   { to: '/app/businesses', labelKey: 'nav.businesses', icon: Building2 },
   { to: '/app/groups', labelKey: 'groups.title', icon: Users },
   { to: '/app/blood-donors', labelKey: 'nav.bloodDonors', icon: Droplet },

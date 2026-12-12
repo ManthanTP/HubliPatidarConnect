@@ -8,8 +8,20 @@
       "anon": [],
       "authenticated": ["SELECT"]
     },
+    "banners": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
     "device_tokens": {
       "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "event_photos": {
+      "anon": ["SELECT"],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "events": {
+      "anon": ["SELECT"],
       "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
     },
     "families": {
@@ -36,6 +48,18 @@
       "anon": ["SELECT"],
       "authenticated": ["SELECT"]
     },
+    "notice_reads": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT"]
+    },
+    "notices": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "pages": {
+      "anon": ["SELECT"],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
     "person_contacts": {
       "anon": [],
       "authenticated": ["SELECT", "UPDATE"]
@@ -52,6 +76,10 @@
       "anon": [],
       "authenticated": ["SELECT", "UPDATE"]
     },
+    "quick_links": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
     "staff_invites": {
       "anon": [],
       "authenticated": ["SELECT"]
@@ -61,6 +89,10 @@
       "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
     },
     "subgroups": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "wadi_dates": {
       "anon": [],
       "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
     }

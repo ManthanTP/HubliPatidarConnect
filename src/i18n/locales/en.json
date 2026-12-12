@@ -317,5 +317,61 @@
     "today": "Today",
     "inDays": "In {{count}} days",
     "noCelebrations": "No upcoming birthdays or anniversaries in the next 30 days"
+  },
+  "events": {
+    "title": "Samaj Events",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "galleryTitle": "Samaj Photo Gallery",
+    "addEvent": "Add Event",
+    "venue": "Venue",
+    "startsAt": "Start Date & Time",
+    "endsAt": "End Date & Time",
+    "isPublic": "Show on Public Website",
+    "addToCalendar": "Add to Calendar (.ics)",
+    "shareWhatsapp": "Share on WhatsApp",
+    "uploadPhoto": "Upload Event Photo",
+    "photoLimitNotice": "Up to 40 photos per event (1600px + 400px thumbnail).",
+    "noEvents": "No events in this list",
+    "noPhotos": "No photos uploaded yet",
+    "downloadPhoto": "Download"
+  },
+  "wadi": {
+    "title": "Samaj Wadi Calendar",
+    "rulesTitle": "Wadi Rules & Rates",
+    "contactBanner": "To book, contact Wadi Manager",
+    "free": "Free",
+    "booked": "Booked",
+    "unavailable": "Unavailable",
+    "reasonLabel": "Reason / Event Name",
+    "saveDate": "Update Date Status",
+    "noBookingNote": "Online booking is disabled — please call or WhatsApp the Wadi Manager."
+  },
+  "notices": {
+    "title": "Notice Board",
+    "addNotice": "Post Notice",
+    "pinned": "Pinned",
+    "markRead": "Marked read",
+    "readCount": "{{reads}} / {{total}} read ({{percent}}%)",
+    "noNotices": "No notices posted yet"
+  },
+  "links": {
+    "title": "Quick Links",
+    "addLink": "Add Link",
+    "urlLabel": "URL (https://...)",
+    "categoryLabel": "Category",
+    "noLinks": "No quick links added yet"
+  },
+  "publicSite": {
+    "eventsTitle": "Public Samaj Events",
+    "galleryTitle": "Community Gallery",
+    "wadiTitle": "Samaj Wadi Information & Rules",
+    "committeeTitle": "Samaj Committee & Office Bearers",
+    "contactTitle": "Contact Hubli Patidar Samaj",
+    "downloadTitle": "Download Hubli Patidar Connect",
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Community Use",
+    "androidApk": "Download Android App",
+    "installPwaHint": "Web members can also add this site to their home screen or install the Android APK."
   }
 }

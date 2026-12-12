@@ -1,9 +1,46 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const PUBLIC_SSG_ROUTES = ['/', '/about', '/gu', '/gu/about', '/hi', '/hi/about', '/404'];
+function getPublicSsgRoutes(): string[] {
+  const langs = ['', '/gu', '/hi'];
+  const pages = [
+    '',
+    '/about',
+    '/events',
+    '/gallery',
+    '/wadi',
+    '/committee',
+    '/contact',
+    '/download',
+    '/privacy',
+    '/terms',
+  ];
+  const routes = new Set<string>(['/404']);
+  for (const prefix of langs) {
+    for (const page of pages) {
+      routes.add(`${prefix}${page}` || '/');
+    }
+  }
+  try {
+    const raw = readFileSync(resolve(__dirname, 'src', 'generated', 'publicData.json'), 'utf8');
+    const parsed = JSON.parse(raw) as { events?: Array<{ slug?: string }> };
+    for (const ev of parsed.events ?? []) {
+      if (ev.slug) {
+        for (const prefix of langs) {
+          routes.add(`${prefix}/events/${ev.slug}`);
+        }
+      }
+    }
+  } catch {
+    // Optional public events
+  }
+  return [...routes];
+}
+
+const PUBLIC_SSG_ROUTES = getPublicSsgRoutes();
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
