@@ -45,6 +45,9 @@ jobs:
       - name: Check public bundle size (< 150 KB gzip)
         run: npm run check:bundle
 
+      - name: Run security & RLS allowlist audit
+        run: npm run audit:security
+
   rls:
     name: Supabase RLS & Grants Suite
     runs-on: ubuntu-latest

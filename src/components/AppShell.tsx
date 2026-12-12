@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Droplet,
   Home,
+  IdCard,
   Image,
   Link2,
   LogOut,
@@ -22,19 +23,24 @@ import {
   UserCheck,
   WifiOff,
 } from 'lucide-react';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Icon } from '@/components/Icon';
 import { PreferencesBar } from '@/components/PreferencesBar';
+import { PwaInstallPrompt } from '@/components/PwaInstallPrompt';
 import { Button, Dialog, Sheet, useToast } from '@/components/ui';
+import { WelcomeTourDialog } from '@/features/app/WelcomeTourDialog';
 import { useAuth } from '@/features/auth/authHooks';
 import { StaffIdleWatcher } from '@/features/staff/StaffIdleWatcher';
 import { isNativeApp, useAndroidBackButton, useNetworkStatus } from '@/lib/capacitor';
 import { cn } from '@/lib/cn';
 import { checkForcedAppUpdate, type ForcedUpdateStatus } from '@/lib/forcedUpdate';
+import { shouldHandleSwipeStart } from '@/lib/haptics';
+import { syncUserOfflineCache } from '@/lib/offlineCache';
 import { STAFF_BASE_PATH } from '@/lib/staffConfig';
+import { supabase } from '@/lib/supabase';
 
 interface NavItem {
   to: string;
@@ -65,18 +71,27 @@ const SECONDARY_NAV: NavItem[] = [
   { to: '/app/blood-donors', labelKey: 'nav.bloodDonors', icon: Droplet },
   { to: '/app/committee', labelKey: 'nav.committee', icon: ShieldCheck },
   { to: '/app/celebrations', labelKey: 'familyTree.celebrationsTitle', icon: Cake },
+  { to: '/app/id-card', labelKey: 'idCard.title', icon: IdCard },
   { to: '/app/profile', labelKey: 'nav.profile', icon: User },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const { profile, logout } = useAuth();
+  const { profile, logout, refreshProfile } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { isOnline } = useNetworkStatus();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [tourDismissed, setTourDismissed] = useState(false);
   const [updateStatus, setUpdateStatus] = useState<ForcedUpdateStatus | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (profile?.id && profile.status === 'approved' && isOnline) {
+      void syncUserOfflineCache(profile.id);
+    }
+  }, [profile?.id, profile?.status, isOnline]);
 
   useEffect(() => {
     let active = true;
@@ -243,7 +258,42 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         ) : null}
 
-        <main className="flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-10">{children}</main>
+        <main
+          className="flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-10"
+          onTouchStart={(e) => {
+            const touch = e.touches[0];
+            if (!touch || !shouldHandleSwipeStart(touch.clientX)) {
+              touchStartRef.current = null;
+              return;
+            }
+            touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+          }}
+          onTouchEnd={(e) => {
+            const start = touchStartRef.current;
+            const touch = e.changedTouches[0];
+            touchStartRef.current = null;
+            if (!start || !touch) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (window.scrollY === 0 && dy > 96 && Math.abs(dx) < 40 && profile?.id) {
+              void syncUserOfflineCache(profile.id);
+              void refreshProfile();
+            }
+          }}
+        >
+          <div className="mb-4">
+            <PwaInstallPrompt />
+          </div>
+          {children}
+        </main>
+
+        <WelcomeTourDialog
+          open={profile?.status === 'approved' && !profile.tour_seen && !tourDismissed}
+          onComplete={() => {
+            setTourDismissed(true);
+            void supabase.rpc('mark_tour_seen').then(() => refreshProfile());
+          }}
+        />
       </div>
 
       {/* Mobile Bottom Tab Bar */}

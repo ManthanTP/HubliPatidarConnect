@@ -114,3 +114,9 @@ export const BoardPage = lazy(() =>
 export const EmergencyPage = lazy(() =>
   import('@/features/emergency/EmergencyPage').then((m) => ({ default: m.EmergencyPage })),
 );
+export const MemberIdCardPage = lazy(() =>
+  import('@/features/idcard/MemberIdCardPage').then((m) => ({ default: m.MemberIdCardPage })),
+);
+export const QrScannerPage = lazy(() =>
+  import('@/features/idcard/QrScannerPage').then((m) => ({ default: m.QrScannerPage })),
+);

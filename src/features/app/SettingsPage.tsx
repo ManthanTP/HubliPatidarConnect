@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { KeyRound } from 'lucide-react';
+import { KeyRound, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/Icon';
@@ -15,6 +15,7 @@ import {
   PageTransition,
   useToast,
 } from '@/components/ui';
+import { WelcomeTourDialog } from '@/features/app/WelcomeTourDialog';
 import { useAuth } from '@/features/auth/authHooks';
 import { StaffMfaSection } from '@/features/staff/StaffMfaSection';
 import { BLOOD_GROUPS } from '@/lib/communityData';
@@ -36,6 +37,7 @@ export function SettingsPage() {
   const [hapticsDraft, setHapticsDraft] = useState<boolean | null>(null);
   const [remindersDraft, setRemindersDraft] = useState<boolean | null>(null);
   const [savingMemberPrefs, setSavingMemberPrefs] = useState(false);
+  const [replayTourOpen, setReplayTourOpen] = useState(false);
 
   const isStaff = profile?.role === 'manager' || profile?.role === 'admin';
 
@@ -225,17 +227,36 @@ export function SettingsPage() {
             <span>{t('preferences.reminders')}</span>
           </label>
 
-          <Button
-            size="sm"
-            loading={savingMemberPrefs}
-            onClick={() => {
-              void handleSaveMemberPrefs();
-            }}
-          >
-            {t('common.save')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              loading={savingMemberPrefs}
+              onClick={() => {
+                void handleSaveMemberPrefs();
+              }}
+            >
+              {t('common.save')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setReplayTourOpen(true);
+              }}
+            >
+              <Icon icon={Sparkles} size={14} className="text-magenta" />
+              {t('tour.replay')}
+            </Button>
+          </div>
         </CardContent>
       </Card>
+
+      <WelcomeTourDialog
+        open={replayTourOpen}
+        onComplete={() => {
+          setReplayTourOpen(false);
+        }}
+      />
 
       {isStaff ? <StaffMfaSection /> : null}
 

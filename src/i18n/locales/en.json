@@ -425,5 +425,33 @@
     "appVersionTitle": "Forced App Version Control",
     "claimTitle": "Claim Pre-Imported Record",
     "claimButton": "Claim My Record"
+  },
+  "idCard": {
+    "title": "Member ID Card",
+    "subtitle": "Dynamic signed QR refreshes every 5 minutes for Samaj verification.",
+    "refreshQr": "Refresh QR Now",
+    "expiresIn": "Token auto-refreshes",
+    "scanTitle": "Staff QR Verification",
+    "scanCamera": "Scan with Camera",
+    "verifyManual": "Verify Token",
+    "pasteToken": "Paste QR token",
+    "valid": "Verified Member",
+    "invalid": "Invalid or Expired QR"
+  },
+  "tour": {
+    "welcomeTitle": "Welcome to Hubli Patidar Connect",
+    "skip": "Skip Tour",
+    "next": "Next",
+    "finish": "Get Started",
+    "replay": "Replay Welcome Tour",
+    "slide1": "Connect with verified Hubli Patidar families, mandals, and businesses.",
+    "slide2": "Explore interactive multi-generation family trees and celebrations.",
+    "slide3": "Stay updated on Samaj events, photo galleries, Wadi calendar, and notices.",
+    "slide4": "Access emergency contacts, help board, and your digital Member ID QR card."
+  },
+  "pwa": {
+    "installTitle": "Install Hubli Patidar Connect",
+    "installDesc": "Add to your home screen for quick web access.",
+    "installButton": "Install"
   }
 }

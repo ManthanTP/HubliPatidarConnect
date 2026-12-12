@@ -1,83 +1,101 @@
-# Hubli Patidar Connect — Manual Setup Steps
+# Manual Setup & Deployment Steps (`Hubli Patidar Connect`)
 
-Docker is not required locally; run all database pushes, type generation, and Edge Function deployments against the remote Supabase project (`--remote`).
+Follow these exact steps **in order** after pulling the repository.
 
-## 1. Local Environment Variables
+## 1. Link Supabase & Push All Migrations Remotely
 
-1. Confirm `.env.local` exists in the repository root (gitignored) with:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY` (your `sb_publishable_...` key)
-   - `VITE_ALLOW_INDEXING=false` (keep `false` until Phase 4 public launch)
-2. Never put `SUPABASE_SERVICE_ROLE_KEY` in `.env`, `.env.local`, or any `VITE_` variable.
+Docker is not required locally. Run against your remote project:
 
-## 2. Supabase Auth Dashboard Setting
+```bash
+npx supabase login
+npx supabase link --project-ref fhxsegockpiwoplupbry
+npx supabase db push --remote
+```
 
-1. Open **Supabase Dashboard → Authentication → Providers → Email**.
-2. Turn **Confirm email OFF** (required for mobile-number login mapping and instant `pending` registration status per PRD Section 4).
+_(Applies migrations `20261212000001` through `20261212000009`.)_
 
-## 3. Push Phase 1 Migration & Generate Types (`--remote`)
+Verify TypeScript types match your remote DB:
 
-1. Log in to the Supabase CLI (if not already logged in):
-   ```bash
-   npx supabase login
-   ```
-2. Link this repository to your project (if not already linked):
-   ```bash
-   npx supabase link --project-ref fhxsegockpiwoplupbry
-   ```
-3. Push all migrations to the remote database:
-   ```bash
-   npx supabase db push --remote
-   ```
-4. Regenerate TypeScript database types from the remote database:
-   ```bash
-   npm run types:supabase
-   ```
+```bash
+npm run types:supabase
+```
 
-## 4. Set Edge Function Secrets & Deploy Functions
+## 2. Configure Supabase Auth Settings
 
-The client uses `sb_publishable_` keys, so Edge Functions are deployed with `--no-verify-jwt` and explicitly verify the caller's `Authorization: Bearer <token>` via `supabase.auth.getUser(token)` plus `profiles.role` and `profiles.status`.
+In **Supabase Dashboard -> Authentication -> Providers -> Email**:
 
-1. Set required Edge Function secrets (paste your real values only in your terminal, never in git):
-   ```bash
-   npx supabase secrets set SUPABASE_SERVICE_ROLE_KEY="<your-service-role-key>"
-   ```
-2. Deploy `reset-user-password` with `--no-verify-jwt`:
-   ```bash
-   npx supabase functions deploy reset-user-password --no-verify-jwt
-   ```
+1. Disable **Confirm email** (so mobile-number-derived phone accounts sign in and claim immediately without external email verification).
+2. Confirm **Site URL** matches your Vercel production domain (and add `http://localhost:5173/**` to Redirect URLs for local dev).
 
-## 5. Promote Your First Admin Account
+In **Supabase Dashboard -> Database -> Extensions**:
 
-1. Sign up in the app (`/signup`) using **New Family**. You will land on `/pending`.
-2. Follow [docs/FIRST_ADMIN.md](./FIRST_ADMIN.md) to promote that account to `admin` and `approved` in the Supabase SQL Editor.
+- Enable `pg_cron` (used for optional scheduled maintenance like the daily Lost/Found/Help board expiration job in migration `000008`).
 
-## 6. GitHub Secrets & Variables
+## 3. Set Edge Function Secrets (`--remote` / Project Secrets)
 
-In GitHub **Settings → Secrets and variables → Actions**:
+Never use `SUPABASE_` prefixed custom secret names. Set only:
 
-- **Secrets** (for `keep-alive.yml` every 3 days):
-  - `SUPABASE_URL` = your Supabase project URL
-  - `SUPABASE_ANON_KEY` = your `sb_publishable_...` / anon key
-- **Variables** (optional for CI build verification):
-  - `VITE_SUPABASE_URL`
-  - `VITE_SUPABASE_ANON_KEY`
+```bash
+# Public Vercel SSG rebuild webhook (get URL from Vercel -> Settings -> Git -> Deploy Hooks)
+npx supabase secrets set DEPLOY_HOOK_URL="https://api.vercel.com/v1/integrations/deploy/..."
 
-## 7. Vercel Environment Variables
+# Firebase Cloud Messaging Service Account JSON (for Android push notifications)
+npx supabase secrets set FCM_SERVICE_ACCOUNT='{"type":"service_account",...}'
 
-In Vercel **Settings → Environment Variables** (Production & Preview):
+# Shared secret for scheduled reminder cron calls to send-event-reminders
+npx supabase secrets set REMINDER_CRON_SECRET="<random-32-char-secret>"
+```
 
-- `VITE_SUPABASE_URL` = your Supabase project URL
-- `VITE_SUPABASE_ANON_KEY` = your `sb_publishable_...` / anon key
-- `VITE_ALLOW_INDEXING` = `false` (until Phase 4 public launch; also keep `X-Robots-Tag: noindex, nofollow` in `vercel.json` until launch)
+## 4. Deploy All 5 Edge Functions (`--no-verify-jwt`)
 
-## 8. Android Build & Sync
+Because the client uses new-style `sb_publishable_` keys, every Edge Function explicitly validates `Authorization: Bearer <token>` via `auth.getUser(token)` and verifies `profiles.role` / `profiles.status`. Deploy all five with `--no-verify-jwt`:
 
-1. Build web bundle and sync Android assets/plugins:
-   ```bash
-   npm run build:android
-   ```
-2. Open Android Studio to run or build APK:
-   ```bash
-   npx cap open android
-   ```
+```bash
+npx supabase functions deploy reset-user-password --no-verify-jwt
+npx supabase functions deploy trigger-deploy-hook --no-verify-jwt
+npx supabase functions deploy send-push --no-verify-jwt
+npx supabase functions deploy send-event-reminders --no-verify-jwt
+npx supabase functions deploy export-backup --no-verify-jwt
+```
+
+## 5. Promote Your First Account to Admin
+
+1. Sign up on `/signup` with your mobile number & family details.
+2. Open **Supabase Dashboard -> SQL Editor** and follow [FIRST_ADMIN.md](./FIRST_ADMIN.md) to set `role = 'admin'`, `status = 'approved'`, `is_family_head = true` for your user UUID.
+
+## 6. Configure Vercel Environment Variables & Deploy Hook
+
+In **Vercel -> Project Settings -> Environment Variables**:
+
+- `VITE_SUPABASE_URL` = `https://fhxsegockpiwoplupbry.supabase.co`
+- `VITE_SUPABASE_ANON_KEY` = `sb_publishable_3OFL0T1ugcKJMus-xfT0FA_7ImZOWAE`
+- `VITE_ALLOW_INDEXING` = `false` _(flip to `true` only at public launch per [SEO.md](./SEO.md))_
+- `VITE_STAFF_PATH` = `/hpc-staff` _(or your preferred secret staff path slug)_
+- `VITE_SITE_URL` = `https://your-production-domain.vercel.app`
+
+Also create a **Deploy Hook** in Vercel for branch `main` and store its URL in `DEPLOY_HOOK_URL` (Step 3) and `VERCEL_DEPLOY_HOOK_URL` (Step 7).
+
+## 7. Configure GitHub Actions Secrets & Variables
+
+In **GitHub -> Repository Settings -> Secrets and variables -> Actions**:
+
+- **Secrets**:
+  - `SUPABASE_URL`: `https://fhxsegockpiwoplupbry.supabase.co`
+  - `SUPABASE_ANON_KEY`: `sb_publishable_3OFL0T1ugcKJMus-xfT0FA_7ImZOWAE`
+  - `SUPABASE_DB_URL`: Direct Postgres connection string (Settings -> Database -> Connection String) for weekly `pg_dump` backups
+  - `VERCEL_DEPLOY_HOOK_URL`: Vercel Deploy Hook URL for nightly SSG public website rebuilds
+- **Variables** (optional for CI builds):
+  - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+
+## 8. Firebase Setup (Android Push Notifications)
+
+1. Create a Firebase project for **Hubli Patidar Connect** (`com.hubli.patidarconnect`).
+2. Add an Android app with package `com.hubli.patidarconnect` and download `google-services.json` into `android/app/google-services.json`.
+3. Generate a Firebase Admin Service Account JSON under **Project Settings -> Service Accounts**, and set it in `FCM_SERVICE_ACCOUNT` (Step 3).
+
+## 9. First-Run Verification Checks
+
+1. Visit `/login`, sign in as your promoted admin, and open your hidden staff path (`VITE_STAFF_PATH`, e.g., `/hpc-staff`).
+2. Confirm `/app/members`, `/app/family`, `/app/wadi`, `/app/events`, `/app/notices`, `/app/board`, `/app/complaints`, `/app/emergency`, and `/app/id-card` load cleanly.
+3. Run the 200-concurrent-user load test (`LOADTEST_BEARER_TOKEN="<jwt>" npm run loadtest` — see [LOADTEST.md](./LOADTEST.md)).
+4. Review [TEST_PLAN.md](./TEST_PLAN.md) and [SEO.md](./SEO.md) before switching `VITE_ALLOW_INDEXING=true`.

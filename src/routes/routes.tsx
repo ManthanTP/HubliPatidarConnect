@@ -36,12 +36,14 @@ import {
   HealthPage,
   LoginPage,
   MemberDetailPage,
+  MemberIdCardPage,
   MembersPage,
   NoticesPage,
   PendingPage,
   PrivateProviders,
   ProfilePage,
   PublicOnlyRoute,
+  QrScannerPage,
   QuickLinksPage,
   RejectedPage,
   RequireApprovedMember,
@@ -394,6 +396,28 @@ export const routes: RouteRecord[] = [
             <AppShell>
               <EmergencyPage />
             </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/id-card',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <MemberIdCardPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/scan',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <RequireRole roles={['manager', 'admin']}>
+              <AppShell>
+                <QrScannerPage />
+              </AppShell>
+            </RequireRole>
           </RequireApprovedMember>,
         ),
       },

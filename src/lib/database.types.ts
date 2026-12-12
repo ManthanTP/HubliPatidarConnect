@@ -1287,6 +1287,7 @@ export type Database = {
         Returns: boolean
       }
       is_my_family_head: { Args: Record<PropertyKey, never>; Returns: boolean }
+      issue_member_qr_token: { Args: Record<PropertyKey, never>; Returns: Json }
       join_family: {
         Args: {
           p_email?: string
@@ -1298,6 +1299,7 @@ export type Database = {
         }
         Returns: Json
       }
+      mark_tour_seen: { Args: Record<PropertyKey, never>; Returns: undefined }
       my_family_id: { Args: Record<PropertyKey, never>; Returns: string }
       my_role: {
         Args: Record<PropertyKey, never>
@@ -1349,6 +1351,7 @@ export type Database = {
         }
         Returns: Json
       }
+      verify_member_token: { Args: { p_token: string }; Returns: Json }
     }
     Enums: {
       app_language: "en" | "gu" | "hi"
