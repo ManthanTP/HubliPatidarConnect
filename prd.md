@@ -546,3 +546,10 @@ Phase 6 ID card, PWA, haptics, gestures, tour, performance and
 - Write tests for everything built. Run lint, typecheck, unit,
   RLS, E2E before finishing and fix failures.
 - Keep docs/STATUS.md updated: done, pending, manual steps.
+- Every new table, view, sequence, and function exposed through
+  the API must have explicit GRANTs in its own migration. Grant
+  only what each role needs (e.g. SELECT/INSERT/UPDATE/DELETE per
+  table) and rely on RLS for row access. Never grant anything to
+  anon unless a public page needs it. Private tables get no anon
+  grants. Revoke EXECUTE from public on SECURITY DEFINER
+  functions and grant it only to the roles that need it.

@@ -1,0 +1,8 @@
+{
+  "tables": {
+    "health_check": {
+      "anon": ["SELECT"],
+      "authenticated": ["SELECT"]
+    }
+  }
+}

@@ -22,3 +22,6 @@
 
 7. **PWA Disabled in Phase 0**
    - Configured `vite-plugin-pwa` with `disable: true` in `vite.config.ts` so service worker caching does not interfere with Phase 0–5 development; will be enabled in Phase 6 (web only, disabled inside Capacitor).
+
+8. **Explicit API Role GRANTs Policy**
+   - Every new table, view, sequence, and function exposed through the API must have explicit GRANTs in its own migration. Grant only what each role needs (e.g. SELECT/INSERT/UPDATE/DELETE per table) and rely on RLS for row access. Never grant anything to `anon` unless a public page needs it. Private tables get no `anon` grants. Revoke `EXECUTE` from `public` on `SECURITY DEFINER` functions and grant it only to the roles that need it.

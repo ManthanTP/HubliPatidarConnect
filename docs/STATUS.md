@@ -10,7 +10,7 @@ Last updated: Phase 0 complete.
 - [x] Tailwind CSS theme configured exclusively with PRD 7.2 (light) & 7.3 (dark) CSS variables
 - [x] Clean brand SVGs (`src/assets/brand/`) and 6 themeable module icons (`src/assets/icons/`) created from `brand/` PNGs
 - [x] Supabase CLI initialized (`supabase/`), client wired (`src/lib/supabase.ts`), `.env.example` & `.env.local` created, types script added
-- [x] First migration written (`extensions`, helper enums, `health_check` table + read policy)
+- [x] First migration written (`extensions`, helper enums, `health_check` table + read policy) plus explicit API role `GRANT` migration and grants/RLS allowlist tests
 - [x] Dev-only `noindex` `/health` route verifying Supabase connection
 - [x] Capacitor initialized (`com.hubli.patidarconnect`, `Hubli Patidar Connect`), Android platform added, PRD plugins installed, `@capacitor/assets` configured
 - [x] GitHub Actions CI (`lint`, `typecheck`, `test`, `build` + stubs for `e2e`, `rls`, `lighthouse`) and 3-day `keep-alive.yml` added
