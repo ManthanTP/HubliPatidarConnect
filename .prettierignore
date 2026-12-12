@@ -1,0 +1,12 @@
+dist/
+dist-ssr/
+node_modules/
+android/
+coverage/
+playwright-report/
+test-results/
+.supabase/
+public/fonts/
+src/lib/database.types.ts
+prd.md
+README.md

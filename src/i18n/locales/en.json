@@ -1,0 +1,40 @@
+{
+  "brand": {
+    "name": "Hubli Patidar Connect",
+    "tagline": "Hubli Patidar Samaj Community Platform"
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "notFound": "Page not found",
+    "backHome": "Back to home"
+  },
+  "health": {
+    "title": "System Health Check",
+    "subtitle": "Development-only Supabase connectivity check",
+    "statusConnected": "Supabase Connected",
+    "statusError": "Supabase Connection Failed",
+    "statusMissingEnv": "Missing Supabase Environment Variables",
+    "checking": "Checking connection...",
+    "recheck": "Re-check connection",
+    "latencyLabel": "Latency",
+    "projectUrlLabel": "Supabase URL",
+    "dbStatusLabel": "Database health_check row",
+    "hintPushMigration": "If the table is missing, run `npx supabase db push` (see docs/SETUP.md)."
+  },
+  "home": {
+    "badge": "Phase 0 Environment Ready",
+    "heading": "Hubli Patidar Connect",
+    "description": "Community platform for the Hubli Patidar Samaj — members directory, family trees, events, wadi calendar, businesses, and notices.",
+    "openHealth": "Check Backend Health",
+    "modulesHeading": "Community Modules"
+  },
+  "modules": {
+    "members": "Members",
+    "familyTree": "Family Tree",
+    "events": "Events",
+    "wadiCalendar": "Wadi Calendar",
+    "businesses": "Businesses",
+    "notices": "Notices"
+  }
+}

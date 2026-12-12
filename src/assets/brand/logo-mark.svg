@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Hubli Patidar Connect mark">
+  <defs>
+    <linearGradient id="hpc-lotus-grad" x1="128" y1="68" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D91F3A" />
+      <stop offset="100%" stop-color="#F26B2A" />
+    </linearGradient>
+  </defs>
+  <!-- Burgundy rounded square (28% corner radius = 71.68) -->
+  <rect width="256" height="256" rx="72" fill="#5C1031" />
+  <!-- White temple arch (torana) -->
+  <path
+    d="M62 136 V100 C62 84 72 78 82 76 C84 62 96 54 110 50 C120 46 125 40 128 34 C131 40 136 46 146 50 C160 54 172 62 174 76 C184 78 194 84 194 100 V136"
+    stroke="#FFF8FB"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Outer lotus petals (16-petal symmetric mandala) -->
+  <g stroke="#FFF8FB" stroke-width="2.5" stroke-linejoin="round" fill="url(#hpc-lotus-grad)">
+    <path d="M128 66 C135 76 138 86 128 96 C118 86 121 76 128 66 Z" />
+    <path d="M150 71 C153 82 152 92 140 98 C134 88 140 78 150 71 Z" />
+    <path d="M168 84 C167 96 162 104 149 106 C147 95 156 87 168 84 Z" />
+    <path d="M180 103 C174 114 166 119 154 117 C155 106 166 101 180 103 Z" />
+    <path d="M184 126 C175 134 165 136 155 129 C160 119 172 118 184 126 Z" />
+    <path d="M180 148 C168 152 159 150 152 140 C161 133 172 137 180 148 Z" />
+    <path d="M168 167 C155 167 148 162 145 150 C156 147 164 155 168 167 Z" />
+    <path d="M150 180 C138 175 133 168 135 156 C146 157 151 168 150 180 Z" />
+    <path d="M128 185 C121 175 118 165 128 155 C138 165 135 175 128 185 Z" />
+    <path d="M106 180 C105 168 110 157 121 156 C123 168 118 175 106 180 Z" />
+    <path d="M88 167 C92 155 100 147 111 150 C108 162 101 167 88 167 Z" />
+    <path d="M76 148 C84 137 95 133 104 140 C97 150 88 152 76 148 Z" />
+    <path d="M72 126 C84 118 96 119 101 129 C91 136 81 134 72 126 Z" />
+    <path d="M76 103 C90 101 101 106 102 117 C90 119 82 114 76 103 Z" />
+    <path d="M88 84 C100 87 109 95 107 106 C94 104 89 96 88 84 Z" />
+    <path d="M106 71 C116 78 122 88 116 98 C104 92 103 82 106 71 Z" />
+  </g>
+  <!-- Gold ring + white border + magenta center circle -->
+  <circle cx="128" cy="126" r="37" fill="#F5A623" />
+  <circle cx="128" cy="126" r="33" fill="#FFF8FB" />
+  <circle cx="128" cy="126" r="30" fill="#C81E6B" />
+  <!-- Om symbol in white -->
+  <text
+    x="128"
+    y="141"
+    text-anchor="middle"
+    fill="#FFF8FB"
+    font-family="'Noto Sans Devanagari', Poppins, sans-serif"
+    font-size="42"
+    font-weight="700"
+  >&#x0950;</text>
+  <!-- Left gold cupped hand -->
+  <path
+    d="M124 224 H99 C96 212 91 205 80 198 C65 188 55 170 50 144 C49 138 55 136 58 142 L68 168 L62 135 C61 129 67 128 70 134 L79 164 L76 136 C76 131 82 131 84 137 L89 167 C94 166 100 170 104 176 L116 196 C121 204 124 213 124 224 Z"
+    fill="#F5A623"
+  />
+  <path
+    d="M68 168 C73 176 82 183 94 189 M79 164 C84 171 91 177 101 182"
+    stroke="#5C1031"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <!-- Right gold cupped hand -->
+  <path
+    d="M132 224 H157 C160 212 165 205 176 198 C191 188 201 170 206 144 C207 138 201 136 198 142 L188 168 L194 135 C195 129 189 128 186 134 L177 164 L180 136 C180 131 174 131 172 137 L167 167 C162 166 156 170 152 176 L140 196 C135 204 132 213 132 224 Z"
+    fill="#F5A623"
+  />
+  <path
+    d="M188 168 C183 176 174 183 162 189 M177 164 C172 171 165 177 155 182"
+    stroke="#5C1031"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+</svg>

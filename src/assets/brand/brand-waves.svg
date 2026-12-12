@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none" aria-hidden="true">
+  <!-- Top-left sweeping wave -->
+  <path d="M0 0 H360 C270 50 180 80 0 190 Z" fill="#F8E9F0" opacity="0.8" />
+  <path d="M0 0 H290 C210 42 135 72 0 148 Z" fill="#F5A623" opacity="0.9" />
+  <path d="M0 0 H260 C185 38 110 66 0 132 Z" fill="#C81E6B" />
+  <path d="M0 0 H200 C130 32 70 56 0 104 Z" fill="#5C1031" />
+  <!-- Bottom-right sweeping wave -->
+  <path d="M1200 600 H760 C890 540 1020 490 1200 350 Z" fill="#F8E9F0" opacity="0.8" />
+  <path d="M1200 600 H840 C950 545 1060 495 1200 385 Z" fill="#F5A623" />
+  <path d="M1200 600 H880 C985 552 1085 508 1200 412 Z" fill="#C81E6B" />
+  <path d="M1200 600 H950 C1040 562 1120 524 1200 448 Z" fill="#5C1031" />
+</svg>

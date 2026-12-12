@@ -1,1 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Environment variables
 .env
+.env.local
+.env.*.local
+!.env.example
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Supabase local state
+.supabase/
+
+# Capacitor / Android build artifacts
+android/app/build/
+android/app/release/
+android/.gradle/
+android/local.properties
+*.keystore
+*.jks
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

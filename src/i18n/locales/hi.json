@@ -1,0 +1,40 @@
+{
+  "brand": {
+    "name": "हुबली पाटीदार कनेक्ट",
+    "tagline": "हुबली पाटीदार समाज समुदाय मंच"
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "retry": "पुनः प्रयास करें",
+    "notFound": "पृष्ठ नहीं मिला",
+    "backHome": "होम पर वापस जाएं"
+  },
+  "health": {
+    "title": "सिस्टम हेल्थ चेक",
+    "subtitle": "केवल डेवलपमेंट के लिए Supabase कनेक्शन जांच",
+    "statusConnected": "Supabase कनेक्टेड है",
+    "statusError": "Supabase कनेक्शन विफल",
+    "statusMissingEnv": "Supabase एनवायरनमेंट वेरिएबल गायब हैं",
+    "checking": "कनेक्शन की जांच हो रही है...",
+    "recheck": "पुनः जांचें",
+    "latencyLabel": "लेटेंसी",
+    "projectUrlLabel": "Supabase URL",
+    "dbStatusLabel": "डेटाबेस health_check पंक्ति",
+    "hintPushMigration": "यदि तालिका नहीं मिलती है तो `npx supabase db push` चलाएं (docs/SETUP.md देखें)।"
+  },
+  "home": {
+    "badge": "चरण 0 वातावरण तैयार",
+    "heading": "हुबली पाटीदार कनेक्ट",
+    "description": "हुबली पाटीदार समाज के लिए सामुदायिक मंच — सदस्य निर्देशिका, परिवार वृक्ष, कार्यक्रम, वाडी कैलेंडर, व्यवसाय और सूचनाएं।",
+    "openHealth": "बैकएंड हेल्थ जांचें",
+    "modulesHeading": "समुदाय मॉड्यूल"
+  },
+  "modules": {
+    "members": "सदस्य",
+    "familyTree": "परिवार वृक्ष",
+    "events": "कार्यक्रम",
+    "wadiCalendar": "वाडी कैलेंडर",
+    "businesses": "व्यवसाय",
+    "notices": "सूचनाएं"
+  }
+}

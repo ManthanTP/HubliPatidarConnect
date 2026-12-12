@@ -1,0 +1,40 @@
+{
+  "brand": {
+    "name": "હુબલી પાટીદાર કનેક્ટ",
+    "tagline": "હુબલી પાટીદાર સમાજ સમુદાય પ્લેટફોર્મ"
+  },
+  "common": {
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "retry": "ફરી પ્રયાસ કરો",
+    "notFound": "પૃષ્ઠ મળ્યું નથી",
+    "backHome": "હોમ પર પાછા જાઓ"
+  },
+  "health": {
+    "title": "સિસ્ટમ હેલ્થ ચેક",
+    "subtitle": "માત્ર ડેવલપમેન્ટ માટે Supabase કનેક્શન તપાસ",
+    "statusConnected": "Supabase કનેક્ટ થયું",
+    "statusError": "Supabase કનેક્શન નિષ્ફળ",
+    "statusMissingEnv": "Supabase પર્યાવરણ ચલો ખૂટે છે",
+    "checking": "કનેક્શન તપાસી રહ્યા છીએ...",
+    "recheck": "ફરીથી તપાસો",
+    "latencyLabel": "લેટન્સી",
+    "projectUrlLabel": "Supabase URL",
+    "dbStatusLabel": "ડેટાબેઝ health_check પંક્તિ",
+    "hintPushMigration": "જો ટેબલ ન મળે તો `npx supabase db push` ચલાવો (docs/SETUP.md જુઓ)."
+  },
+  "home": {
+    "badge": "ફેઝ 0 વાતાવરણ તૈયાર",
+    "heading": "હુબલી પાટીદાર કનેક્ટ",
+    "description": "હુબલી પાટીદાર સમાજ માટે સમુદાય પ્લેટફોર્મ — સભ્ય ડિરેક્ટરી, કુટુંબ વૃક્ષ, કાર્યક્રમો, વાડી કેલેન્ડર, વ્યવસાયો અને સૂચનાઓ.",
+    "openHealth": "બેકએન્ડ હેલ્થ તપાસો",
+    "modulesHeading": "સમુદાય મોડ્યુલ્સ"
+  },
+  "modules": {
+    "members": "સભ્યો",
+    "familyTree": "કુટુંબ વૃક્ષ",
+    "events": "કાર્યક્રમો",
+    "wadiCalendar": "વાડી કેલેન્ડર",
+    "businesses": "વ્યવસાયો",
+    "notices": "સૂચનાઓ"
+  }
+}

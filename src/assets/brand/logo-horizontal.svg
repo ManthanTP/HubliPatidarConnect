@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 168" fill="none" role="img" aria-label="Hubli Patidar Connect logo">
+  <defs>
+    <linearGradient id="hpc-h-lotus" x1="84" y1="42" x2="84" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D91F3A" />
+      <stop offset="100%" stop-color="#F26B2A" />
+    </linearGradient>
+  </defs>
+  <!-- Icon mark -->
+  <g transform="translate(12, 12)">
+    <rect width="144" height="144" rx="40" fill="#5C1031" />
+    <path
+      d="M35 77 V56 C35 47 41 44 46 43 C47 35 54 30 62 28 C68 26 70 22 72 19 C74 22 76 26 82 28 C90 30 97 35 98 43 C103 44 109 47 109 56 V77"
+      stroke="#FFF8FB"
+      stroke-width="3.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="72" cy="71" r="27" fill="url(#hpc-h-lotus)" stroke="#FFF8FB" stroke-width="2" />
+    <circle cx="72" cy="71" r="20.5" fill="#F5A623" />
+    <circle cx="72" cy="71" r="18.5" fill="#FFF8FB" />
+    <circle cx="72" cy="71" r="16.5" fill="#C81E6B" />
+    <text
+      x="72"
+      y="80"
+      text-anchor="middle"
+      fill="#FFF8FB"
+      font-family="'Noto Sans Devanagari', Poppins, sans-serif"
+      font-size="24"
+      font-weight="700"
+    >&#x0950;</text>
+    <path
+      d="M70 126 H55 C54 119 51 115 45 111 C36 105 31 95 28 81 C27 77 31 76 33 80 L38 94 L35 76 C34 72 38 72 39 75 L44 92 L43 76 C43 73 46 73 47 77 L50 94 C53 93 56 95 58 99 L65 110 C68 115 70 120 70 126 Z"
+      fill="#F5A623"
+    />
+    <path
+      d="M74 126 H89 C90 119 93 115 99 111 C108 105 113 95 116 81 C117 77 113 76 111 80 L106 94 L109 76 C110 72 106 72 105 75 L100 92 L101 76 C101 73 98 73 97 77 L94 94 C91 93 88 95 86 99 L79 110 C76 115 74 120 74 126 Z"
+      fill="#F5A623"
+    />
+  </g>
+  <!-- Two-line wordmark + gold underline -->
+  <text
+    x="184"
+    y="68"
+    fill="#3B0B22"
+    font-family="Poppins, system-ui, sans-serif"
+    font-size="46"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >Hubli Patidar</text>
+  <text
+    x="184"
+    y="118"
+    fill="#C81E6B"
+    font-family="Poppins, system-ui, sans-serif"
+    font-size="42"
+    font-weight="600"
+    letter-spacing="-0.3"
+  >Connect</text>
+  <rect x="184" y="132" width="388" height="7" rx="3.5" fill="#F5A623" />
+</svg>

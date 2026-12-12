@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="hpc-fav-lotus" x1="128" y1="68" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D91F3A" />
+      <stop offset="100%" stop-color="#F26B2A" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="72" fill="#5C1031" />
+  <path
+    d="M62 136 V100 C62 84 72 78 82 76 C84 62 96 54 110 50 C120 46 125 40 128 34 C131 40 136 46 146 50 C160 54 172 62 174 76 C184 78 194 84 194 100 V136"
+    stroke="#FFF8FB"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="128" cy="126" r="52" fill="url(#hpc-fav-lotus)" stroke="#FFF8FB" stroke-width="3" />
+  <circle cx="128" cy="126" r="37" fill="#F5A623" />
+  <circle cx="128" cy="126" r="33" fill="#FFF8FB" />
+  <circle cx="128" cy="126" r="30" fill="#C81E6B" />
+  <text
+    x="128"
+    y="141"
+    text-anchor="middle"
+    fill="#FFF8FB"
+    font-family="sans-serif"
+    font-size="42"
+    font-weight="700"
+  >&#x0950;</text>
+</svg>
