@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: Phase 2 complete (Pre-fixes + Staff Access + Members, Groups, Firms, Search, Blood Donors, Duplicates).
+Last updated: Phase 3 complete (Family tree, edit requests, private data isolation, birthdays & anniversaries).
 
 ## Completed
 
@@ -32,9 +32,15 @@ Last updated: Phase 2 complete (Pre-fixes + Staff Access + Members, Groups, Firm
 - [x] Phase 2 App UI: Members Directory (`/app/members` with cursor pagination & filters), Member Detail (`/app/members/:id`), Samaj Groups & Office Bearers (`/app/groups/:id` + manager editing), Committee (`/app/committee`), Businesses CRUD & WebP logo upload (`/app/businesses`), Global `en`/`gu`/`hi` Search (`/app/search`), Blood Donors Directory (`/app/blood-donors`), Member Profile & avatar upload (`/app/profile`), Settings privacy/notification toggles (`/app/settings`), and Staff Duplicate Check tab
 - [x] Verification: Prettier, ESLint (0 warnings), TypeScript strict (`tsc --noEmit`), 8 Vitest suites (22 tests), Vite SSG build, and `check:bundle` all pass
 
+### Phase 3 (`PHASE 3 DONE`)
+
+- [x] Migration (`20261212000006`): `family_edit_requests` (RLS + explicit `GRANT`s + audit trigger), atomic `add_family_person` RPC, `review_family_edit_request` RPC, and privacy-safe `get_upcoming_celebrations` RPC (returns name + `MM-DD` only, never birth year/address/notes)
+- [x] Interactive Family Tree (`/app/family`, `/app/family/:id`): deterministic generational DAG layout (`treeLayout.ts`, tested with 300 nodes in `<50ms`), `d3` pan/zoom canvas with spouse horizontal links, collapsible subtrees, brand-styled node cards showing firm names, family head add/edit modal, regular member edit requests, and public-only view for other families
+- [x] Birthdays & Anniversaries (`/app/celebrations`): upcoming 30-day Samaj celebrations displaying names and dates only
+- [x] Verification: SQL RLS privacy isolation test (`05_phase3_rls.sql`), 300-node unit benchmark (`family-tree-layout.test.ts`), Playwright E2E + light/dark screenshots (`phase3-family-tree.spec.ts`), Prettier, ESLint (0 warnings), `tsc --noEmit`, 9 Vitest suites (24 tests), Vite SSG build, and `check:bundle` (`139.68 KB` gzip < `150 KB`) all pass
+
 ## Pending (Next Phases)
 
-- [ ] **Phase 3**: Interactive family tree (`300`-node lazy rendering, zoom/pan/expand, spouse handling) + family head add/edit flow + edit requests + birthdays & anniversaries
 - [ ] **Phase 4**: Events, gallery, wadi calendar, notices, banners, quick links, editable pages, public content sync, launch indexing switch (`VITE_ALLOW_INDEXING=true`)
 - [ ] **Phase 5**: Complaints, lost & found / help board, emergency contacts, FCM push notifications, event reminders, admin tools (dashboard, import, export, backup, activity, app version)
 - [ ] **Phase 6**: Member ID card with QR, PWA enablement, haptics & gestures, welcome tour, load tests, Lighthouse CI, accessibility audit, signed APK release, SEO launch checklist

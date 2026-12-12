@@ -167,6 +167,52 @@ export type Database = {
           },
         ]
       }
+      family_edit_requests: {
+        Row: {
+          created_at: string
+          family_id: string
+          id: string
+          note: string | null
+          payload: Json
+          request_type: string
+          requested_by: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          target_person_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          family_id: string
+          id?: string
+          note?: string | null
+          payload?: Json
+          request_type: string
+          requested_by: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          target_person_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          family_id?: string
+          id?: string
+          note?: string | null
+          payload?: Json
+          request_type?: string
+          requested_by?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          target_person_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       firms: {
         Row: {
           address: string | null
@@ -627,6 +673,29 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_family_person: {
+        Args: {
+          p_address?: string
+          p_anniversary?: string
+          p_area?: string
+          p_blood_group?: string
+          p_dob?: string
+          p_email?: string
+          p_family_id: string
+          p_father_id?: string
+          p_full_name: string
+          p_full_name_local?: string
+          p_gender?: Database["public"]["Enums"]["gender_type"]
+          p_hide_phone?: boolean
+          p_is_blood_donor?: boolean
+          p_mother_id?: string
+          p_notes?: string
+          p_occupation?: string
+          p_phone?: string
+          p_spouse_id?: string
+        }
+        Returns: Json
+      }
       admin_merge_persons: {
         Args: { p_source_person_id: string; p_target_person_id: string }
         Returns: Json
@@ -675,6 +744,18 @@ export type Database = {
           phone_match: boolean
         }[]
       }
+      get_upcoming_celebrations: {
+        Args: { p_days?: number }
+        Returns: {
+          celebration_type: string
+          days_until: number
+          family_id: string
+          full_name: string
+          full_name_local: string | null
+          month_day: string
+          person_id: string
+        }[]
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff_account: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff_mfa_satisfied: { Args: Record<PropertyKey, never>; Returns: boolean }
@@ -703,6 +784,10 @@ export type Database = {
       normalize_phone: { Args: { p_raw: string }; Returns: string }
       redeem_staff_code: { Args: { p_code: string }; Returns: Json }
       reject_member: { Args: { p_profile_id: string }; Returns: Json }
+      review_family_edit_request: {
+        Args: { p_approve: boolean; p_request_id: string }
+        Returns: Json
+      }
       revoke_staff_invite: { Args: { p_invite_id: string }; Returns: Json }
       search_all: {
         Args: { p_limit?: number; p_query: string }

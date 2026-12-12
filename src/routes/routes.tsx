@@ -9,9 +9,11 @@ import {
   AppShell,
   BloodDonorsPage,
   BusinessesPage,
+  CelebrationsPage,
   ChangePasswordPage,
   CommitteePage,
   FamilyApprovalsPage,
+  FamilyTreePage,
   GroupsPage,
   HealthPage,
   LoginPage,
@@ -213,7 +215,27 @@ export const routes: RouteRecord[] = [
         element: withPrivateProviders(
           <RequireApprovedMember>
             <AppShell>
-              <AppHomePage />
+              <FamilyTreePage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/family/:id',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <FamilyTreePage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/celebrations',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <CelebrationsPage />
             </AppShell>
           </RequireApprovedMember>,
         ),

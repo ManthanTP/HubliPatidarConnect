@@ -1,6 +1,7 @@
 import { Browser } from '@capacitor/browser';
 import {
   Building2,
+  Cake,
   Calendar,
   Droplet,
   Home,
@@ -50,6 +51,7 @@ const SECONDARY_NAV: NavItem[] = [
   { to: '/app/groups', labelKey: 'groups.title', icon: Users },
   { to: '/app/blood-donors', labelKey: 'nav.bloodDonors', icon: Droplet },
   { to: '/app/committee', labelKey: 'nav.committee', icon: ShieldCheck },
+  { to: '/app/celebrations', labelKey: 'familyTree.celebrationsTitle', icon: Cake },
   { to: '/app/profile', labelKey: 'nav.profile', icon: User },
 ];
 

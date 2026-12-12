@@ -78,3 +78,9 @@ export const BloodDonorsPage = lazy(() =>
 export const ProfilePage = lazy(() =>
   import('@/features/app/ProfilePage').then((m) => ({ default: m.ProfilePage })),
 );
+export const FamilyTreePage = lazy(() =>
+  import('@/features/family/FamilyTreePage').then((m) => ({ default: m.FamilyTreePage })),
+);
+export const CelebrationsPage = lazy(() =>
+  import('@/features/family/CelebrationsPage').then((m) => ({ default: m.CelebrationsPage })),
+);
