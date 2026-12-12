@@ -54,16 +54,31 @@ BEGIN
         v_allowed_auth := ARRAY['SELECT'];
       WHEN 'person_contacts' THEN
         v_allowed_anon := ARRAY[]::text[];
-        v_allowed_auth := ARRAY['SELECT'];
+        v_allowed_auth := ARRAY['SELECT', 'UPDATE'];
       WHEN 'person_private' THEN
         v_allowed_anon := ARRAY[]::text[];
         v_allowed_auth := ARRAY['SELECT', 'UPDATE'];
       WHEN 'persons' THEN
         v_allowed_anon := ARRAY[]::text[];
-        v_allowed_auth := ARRAY['SELECT'];
+        v_allowed_auth := ARRAY['SELECT', 'UPDATE'];
       WHEN 'profiles' THEN
         v_allowed_anon := ARRAY[]::text[];
         v_allowed_auth := ARRAY['SELECT', 'UPDATE'];
+      WHEN 'staff_invites' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['SELECT'];
+      WHEN 'firms' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'group_posts' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'subgroup_members' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+      WHEN 'subgroups' THEN
+        v_allowed_anon := ARRAY[]::text[];
+        v_allowed_auth := ARRAY['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
       ELSE
         RAISE EXCEPTION 'Table public.% is not in the grants allowlist (supabase/tests/01_grants_and_rls.sql)', v_table.tablename;
     END CASE;

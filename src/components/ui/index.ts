@@ -12,3 +12,4 @@ export * from './Skeleton';
 export * from './SplashScreen';
 export * from './Tabs';
 export * from './Toast';
+export * from './toastContext';

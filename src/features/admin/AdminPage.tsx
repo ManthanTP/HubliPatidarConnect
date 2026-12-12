@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, KeyRound, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Icon } from '@/components/Icon';
 import { SeoHead } from '@/components/SeoHead';
 import {
@@ -22,7 +23,10 @@ import {
   TabsTrigger,
   useToast,
 } from '@/components/ui';
-import { useAuth } from '@/features/auth/AuthContext';
+import { useAuth } from '@/features/auth/authHooks';
+import { DuplicateCheckTab } from '@/features/staff/DuplicateCheckTab';
+import { StaffInvitesTab } from '@/features/staff/StaffInvitesTab';
+import { StaffSecuritySettingsTab } from '@/features/staff/StaffSecuritySettingsTab';
 import type { Database } from '@/lib/database.types';
 import { supabase } from '@/lib/supabase';
 
@@ -39,9 +43,11 @@ interface MemberProfileItem {
 
 export function AdminPage() {
   const { t } = useTranslation();
-  const { session } = useAuth();
+  const { session, profile } = useAuth();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  const isAdmin = profile?.role === 'admin';
 
   const [selectedUserId, setSelectedUserId] = useState('');
   const [tempPassword, setTempPassword] = useState('');
@@ -55,6 +61,7 @@ export function AdminPage() {
     refetch,
   } = useQuery({
     queryKey: ['admin', 'profiles'],
+    enabled: isAdmin,
     queryFn: async () => {
       const { data, error: qErr } = await supabase
         .from('profiles')
@@ -186,13 +193,41 @@ export function AdminPage() {
     }
   };
 
+  if (!isAdmin) {
+    return (
+      <PageTransition className="mx-auto max-w-4xl space-y-6">
+        <SeoHead title={`${t('nav.staffPanel')} | Hubli Patidar Connect`} noindex />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-ink">{t('nav.staffPanel')}</h1>
+            <Badge variant="brand">manager</Badge>
+          </div>
+          <Button asChild size="sm" variant="outline">
+            <Link to="/app/groups">{t('groups.title')}</Link>
+          </Button>
+        </div>
+        <Tabs defaultValue="duplicates">
+          <TabsList>
+            <TabsTrigger value="duplicates">{t('profile.duplicateTab')}</TabsTrigger>
+          </TabsList>
+          <TabsContent value="duplicates">
+            <DuplicateCheckTab />
+          </TabsContent>
+        </Tabs>
+      </PageTransition>
+    );
+  }
+
   const pendingMembers = (members ?? []).filter((m) => m.status === 'pending');
 
   return (
     <PageTransition className="mx-auto max-w-4xl space-y-6">
-      <SeoHead title={`${t('admin.title')} | Hubli Patidar Connect`} noindex />
+      <SeoHead title={`${t('nav.staffPanel')} | Hubli Patidar Connect`} noindex />
 
-      <h1 className="text-2xl font-bold text-ink">{t('admin.title')}</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-2xl font-bold text-ink">{t('nav.staffPanel')}</h1>
+        <Badge variant="magenta">admin</Badge>
+      </div>
 
       {isLoading ? (
         <div className="space-y-3">
@@ -208,12 +243,15 @@ export function AdminPage() {
         />
       ) : (
         <Tabs defaultValue="pending">
-          <TabsList>
+          <TabsList className="flex-wrap">
             <TabsTrigger value="pending">
               {t('admin.pendingTab')} ({pendingMembers.length})
             </TabsTrigger>
             <TabsTrigger value="members">{t('admin.membersTab')}</TabsTrigger>
+            <TabsTrigger value="duplicates">{t('profile.duplicateTab')}</TabsTrigger>
+            <TabsTrigger value="invites">{t('admin.invitesTab')}</TabsTrigger>
             <TabsTrigger value="reset">{t('admin.resetPasswordTab')}</TabsTrigger>
+            <TabsTrigger value="security">{t('admin.securityTab')}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pending" className="space-y-3">
@@ -321,6 +359,10 @@ export function AdminPage() {
             ))}
           </TabsContent>
 
+          <TabsContent value="invites">
+            <StaffInvitesTab />
+          </TabsContent>
+
           <TabsContent value="reset">
             <Card>
               <CardHeader>
@@ -382,6 +424,14 @@ export function AdminPage() {
                 </form>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="duplicates">
+            <DuplicateCheckTab />
+          </TabsContent>
+
+          <TabsContent value="security">
+            <StaffSecuritySettingsTab />
           </TabsContent>
         </Tabs>
       )}

@@ -11,16 +11,24 @@ const siteUrl = (process.env.VITE_SITE_URL || 'https://hublipatidarconnect.verce
   /\/+$/,
   '',
 );
+const rawStaffPath = (process.env.VITE_STAFF_PATH || '/hpc-staff').trim();
+const staffPath = (rawStaffPath.startsWith('/') ? rawStaffPath : `/${rawStaffPath}`).replace(
+  /\/+$/,
+  '',
+);
 
 const robotsTxt = allowIndexing
   ? [
       'User-agent: *',
       'Allow: /',
       'Disallow: /app',
-      'Disallow: /admin',
+      `Disallow: ${staffPath}`,
       'Disallow: /login',
       'Disallow: /signup',
       'Disallow: /pending',
+      'Disallow: /rejected',
+      'Disallow: /suspended',
+      'Disallow: /change-password',
       'Disallow: /health',
       '',
       `Sitemap: ${siteUrl}/sitemap.xml`,
@@ -34,6 +42,7 @@ const publicPaths = ['/', '/about', '/gu', '/gu/about', '/hi', '/hi/about'];
 const today = new Date().toISOString().slice(0, 10);
 
 const urlEntries = publicPaths
+  .filter((p) => !p.startsWith(staffPath))
   .map(
     (path) => `  <url>
     <loc>${siteUrl}${path}</loc>
@@ -50,4 +59,6 @@ ${urlEntries}
 `;
 
 writeFileSync(resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
-console.log(`Generated robots.txt (indexing=${String(allowIndexing)}) and sitemap.xml in dist/`);
+console.log(
+  `Generated robots.txt (indexing=${String(allowIndexing)}, staffPath=${staffPath}) and sitemap.xml in dist/`,
+);

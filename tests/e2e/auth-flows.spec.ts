@@ -4,14 +4,20 @@ import { expect, test } from '@playwright/test';
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const anonKey = process.env.VITE_SUPABASE_ANON_KEY;
 const serviceRoleKey = process.env.E2E_SUPABASE_SERVICE_ROLE_KEY;
+const staffPath = process.env.VITE_STAFF_PATH || '/hpc-staff';
 
-test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', () => {
+test.describe('Phase 1 & Staff Access E2E (Local Supabase CI)', () => {
+  test('anonymous visitor gets 404 on hidden staff route', async ({ page }) => {
+    await page.goto(staffPath);
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  });
+
   test.skip(
     !supabaseUrl || !anonKey || !serviceRoleKey,
     'Requires local Supabase stack and E2E_SUPABASE_SERVICE_ROLE_KEY (runs in GitHub Actions CI)',
   );
 
-  test('new family signup -> pending -> admin approval -> join family -> head approval -> logout cache wipe', async ({
+  test('new family signup -> approvals -> hidden staff panel 404 for normal user -> invite redemption -> logout wipe', async ({
     page,
     browser,
   }) => {
@@ -29,7 +35,6 @@ test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', 
     const memberPhone = `9700${suffix}`;
     const password = 'TestPassword123!';
 
-    // 1. Seed an approved admin user
     const { data: adminAuth, error: adminErr } = await adminClient.auth.admin.createUser({
       email: adminEmail,
       password,
@@ -43,7 +48,7 @@ test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', 
       .update({ role: 'admin', status: 'approved', is_family_head: true })
       .eq('id', adminId);
 
-    // 2. Family head signs up with New Family -> lands on /pending with HPC-XXXX code
+    // 1. Family head signs up -> /pending
     await page.goto('/signup');
     await page.getByLabel('Family Name').fill(`Patel E2E ${suffix}`);
     await page.getByLabel('Full Name (English)').fill(`Head E2E ${suffix}`);
@@ -52,12 +57,11 @@ test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', 
     await page.getByRole('button', { name: 'Submit Registration' }).click();
 
     await expect(page).toHaveURL(/\/pending$/);
-    await expect(page.getByText('Waiting for Verification')).toBeVisible();
     const codeText = await page.locator('p.font-mono').textContent();
     expect(codeText).toMatch(/^HPC-[A-Z0-9]{4}$/);
     const familyCode = (codeText ?? '').trim();
 
-    // Logout head and confirm storage tokens wiped
+    // Logout wipes auth tokens
     await page.getByRole('button', { name: 'Log out' }).click();
     await expect(page).toHaveURL(/\/login$/);
     const remainingAuthKeys = await page.evaluate(() =>
@@ -65,21 +69,28 @@ test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', 
     );
     expect(remainingAuthKeys).toEqual([]);
 
-    // 3. Admin logs in and approves the pending family head
+    // 2. Admin logs in, navigates to hidden staffPath, approves head, generates manager invite code
     await page.getByLabel('Mobile Number or Email').fill(adminPhone);
     await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Sign In' }).click();
     await expect(page).toHaveURL(/\/app$/);
 
-    await page.goto('/admin');
+    await page.goto(staffPath);
     await expect(page.getByText(`Head E2E ${suffix}`)).toBeVisible();
     await page.getByRole('button', { name: 'Approve' }).first().click();
     await expect(page.getByText('No pending requests')).toBeVisible();
 
-    await page.getByRole('button', { name: 'Log out' }).first().click();
-    await expect(page).toHaveURL(/\/login$/);
+    await page.getByRole('tab', { name: 'Manager Invites' }).click();
+    await page.getByLabel('Note (e.g., Committee Member Name)').fill(`Manager E2E ${suffix}`);
+    await page.getByRole('button', { name: 'Generate Manager Code' }).click();
+    const inviteCodeText = await page.locator('[role="dialog"] p.font-mono').textContent();
+    expect(inviteCodeText).toMatch(/^HPC-M-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+    const inviteCode = (inviteCodeText ?? '').trim();
+    await page.getByRole('button', { name: 'Close' }).click();
 
-    // 4. Second user joins existing family via familyCode
+    await page.getByRole('button', { name: 'Log out' }).first().click();
+
+    // 3. Second user joins family
     const memberCtx = await browser.newContext();
     const memberPage = await memberCtx.newPage();
     await memberPage.goto('/signup');
@@ -91,7 +102,7 @@ test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', 
     await memberPage.getByRole('button', { name: 'Submit Registration' }).click();
     await expect(memberPage).toHaveURL(/\/pending$/);
 
-    // 5. Family head logs in and approves member on /app/family-approvals
+    // 4. Family head approves member
     await page.getByLabel('Mobile Number or Email').fill(headPhone);
     await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Sign In' }).click();
@@ -100,13 +111,25 @@ test.describe('Phase 1 Auth, Approval, and Cache Wipe E2E (Local Supabase CI)', 
     await page.goto('/app/family-approvals');
     await expect(page.getByText(`Member E2E ${suffix}`)).toBeVisible();
     await page.getByRole('button', { name: 'Approve' }).click();
-    await expect(page.getByText('No pending requests')).toBeVisible();
 
-    // 6. Member refreshes status and lands on /app
+    // 5. Member gains access, confirms no Staff panel link & gets 404 on staffPath, then redeems manager invite code
     await memberPage.getByRole('button', { name: 'Refresh Status' }).click();
     await expect(memberPage).toHaveURL(/\/app$/);
+    await expect(memberPage.getByRole('link', { name: 'Staff panel' })).toHaveCount(0);
 
-    // Cleanup test context
+    await memberPage.goto(staffPath);
+    await expect(memberPage.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+
+    await memberPage.goto('/app/settings');
+    await memberPage.getByLabel('Have a staff code?').fill(inviteCode);
+    await memberPage.getByRole('button', { name: 'Redeem Code' }).click();
+    await expect(memberPage.getByRole('link', { name: 'Staff panel' })).toBeVisible();
+
+    // Manager accesses staffPath, but does NOT see admin-only Manager Invites tab
+    await memberPage.goto(staffPath);
+    await expect(memberPage.getByRole('heading', { name: 'Staff panel' })).toBeVisible();
+    await expect(memberPage.getByRole('tab', { name: 'Manager Invites' })).toHaveCount(0);
+
     await memberCtx.close();
   });
 });

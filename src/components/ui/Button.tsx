@@ -1,6 +1,11 @@
-import { Slot } from '@radix-ui/react-slot';
 import { Loader2 } from 'lucide-react';
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import {
+  cloneElement,
+  forwardRef,
+  isValidElement,
+  type ButtonHTMLAttributes,
+  type ReactElement,
+} from 'react';
 import { cn } from '@/lib/cn';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
@@ -50,12 +55,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
     );
 
-    if (asChild) {
-      return (
-        <Slot ref={ref} className={classes} {...props}>
-          {children}
-        </Slot>
-      );
+    if (asChild && isValidElement<{ className?: string }>(children)) {
+      return cloneElement(children as ReactElement<{ className?: string }>, {
+        ...props,
+        className: cn(classes, children.props.className),
+      });
     }
 
     return (

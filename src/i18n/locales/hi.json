@@ -28,10 +28,16 @@
     "family": "परिवार",
     "events": "कार्यक्रम",
     "more": "अधिक",
-    "admin": "एडमिन",
+    "admin": "स्टाफ पैनल",
+    "staffPanel": "स्टाफ पैनल",
     "approvals": "स्वीकृतियां",
     "familyApprovals": "परिवार स्वीकृतियां",
     "passwordResets": "पासवर्ड रीसेट",
+    "businesses": "व्यवसाय",
+    "search": "खोजें",
+    "bloodDonors": "रक्तदाता",
+    "committee": "समिति",
+    "profile": "मेरी प्रोफ़ाइल",
     "settings": "प्राथमिकताएं"
   },
   "preferences": {
@@ -44,7 +50,10 @@
     "fontSmall": "छोटा",
     "fontDefault": "डिफ़ॉल्ट",
     "fontLarge": "बड़ा",
-    "fontExtraLarge": "बहुत बड़ा"
+    "fontExtraLarge": "बहुत बड़ा",
+    "hidePhone": "अन्य परिवारों से मेरा मोबाइल नंबर छुपाएं",
+    "haptics": "हैप्टिक फीडबैक",
+    "reminders": "कार्यक्रम पुश रिमाइंडर"
   },
   "health": {
     "title": "सिस्टम हेल्थ चेक",
@@ -157,7 +166,42 @@
     "resetButton": "अस्थायी पासवर्ड सेट करें",
     "resetSuccess": "अस्थायी पासवर्ड सेट हो गया। अगले लॉगिन पर सदस्य को इसे बदलना होगा।",
     "familyHeadTitle": "आपके परिवार के लंबित सदस्य",
-    "familyHeadSubtitle": "आपके फ़ैमिली कोड से जुड़े लंबित सदस्यों को स्वीकृत या अस्वीकार करें।"
+    "familyHeadSubtitle": "आपके फ़ैमिली कोड से जुड़े लंबित सदस्यों को स्वीकृत या अस्वीकार करें।",
+    "invitesTab": "मैनेजर आमंत्रण",
+    "securityTab": "स्टाफ सुरक्षा",
+    "inviteNoteLabel": "नोट (उदा., समिति सदस्य का नाम)",
+    "generateInvite": "मैनेजर कोड बनाएं",
+    "inviteGeneratedTitle": "मैनेजर आमंत्रण कोड कॉपी करें",
+    "inviteGeneratedWarn": "यह कोड केवल एक बार दिखेगा और 48 घंटों में समाप्त हो जाएगा।",
+    "copyCode": "कोड कॉपी करें",
+    "copiedCode": "क्लिपबोर्ड पर कॉपी हो गया",
+    "shareWhatsapp": "WhatsApp पर शेयर करें",
+    "revoke": "रद्द करें",
+    "inviteActive": "सक्रिय",
+    "inviteUsed": "उपयोग किया गया",
+    "inviteExpired": "समाप्त",
+    "inviteRevoked": "रद्द",
+    "requireMfaLabel": "सभी स्टाफ के लिए 2FA (TOTP) अनिवार्य करें",
+    "idleTimeoutLabel": "स्टाफ निष्क्रियता समयसीमा (मिनट)",
+    "saveSecurity": "सुरक्षा सेटिंग्स सहेजें",
+    "securitySaved": "स्टाफ सुरक्षा सेटिंग्स सहेजी गईं"
+  },
+  "staff": {
+    "haveCodeTitle": "स्टाफ कोड है?",
+    "haveCodeSubtitle": "एडमिन द्वारा जारी एक बार उपयोग होने वाला मैनेजर आमंत्रण कोड दर्ज करें।",
+    "codePlaceholder": "HPC-M-XXXX-XXXX",
+    "redeemButton": "कोड भुनाएं",
+    "redeemSuccess": "मैनेजर के रूप में प्रमोट किया गया। स्टाफ पैनल अब उपलब्ध है।",
+    "mfaTitle": "दो-कारक प्रमाणीकरण (TOTP)",
+    "mfaSubtitle": "प्रमाणक ऐप से अपने स्टाफ खाते को सुरक्षित करें।",
+    "mfaEnroll": "2FA प्रमाणक सक्षम करें",
+    "mfaVerifyPrompt": "अपने प्रमाणक ऐप से 6-अंकीय कोड दर्ज करें।",
+    "mfaCodeLabel": "6-अंकीय प्रमाणक कोड",
+    "mfaVerifyButton": "2FA सत्यापित करें",
+    "mfaEnabled": "2FA सक्षम है",
+    "mfaDisable": "2FA अक्षम करें",
+    "mfaRequiredGate": "स्टाफ एक्सेस के लिए दो-कारक सत्यापन आवश्यक है।",
+    "idleSignedOut": "स्टाफ निष्क्रियता के कारण साइन आउट किया गया।"
   },
   "modules": {
     "members": "सदस्य",
@@ -166,5 +210,74 @@
     "wadiCalendar": "वाडी कैलेंडर",
     "businesses": "व्यवसाय",
     "notices": "सूचनाएं"
+  },
+  "directory": {
+    "title": "सदस्य निर्देशिका",
+    "searchPlaceholder": "नाम, क्षेत्र या व्यवसाय खोजें...",
+    "allGroups": "सभी मंडल",
+    "allSubgroups": "सभी उप-मंडल",
+    "allBloodGroups": "सभी रक्त समूह",
+    "areaPlaceholder": "क्षेत्र के अनुसार फ़िल्टर",
+    "loadMore": "और लोड करें",
+    "emptyTitle": "कोई सदस्य नहीं मिला",
+    "emptyDesc": "फ़िल्टर साफ़ करें या खोज बदलें।",
+    "phoneHidden": "नंबर छुपाया गया",
+    "call": "कॉल",
+    "whatsapp": "WhatsApp",
+    "assignGroup": "मंडल सौंपें",
+    "groupAssigned": "मंडल अपडेट हुआ",
+    "bloodGroup": "रक्त समूह",
+    "bloodDonor": "रक्तदाता",
+    "occupation": "व्यवसाय / कार्य",
+    "area": "क्षेत्र",
+    "firms": "व्यवसाय"
+  },
+  "groups": {
+    "title": "समाज मंडल",
+    "officeBearers": "पदाधिकारी",
+    "subgroups": "उप-मंडल",
+    "committeeTitle": "समाज समिति",
+    "addSubgroup": "उप-मंडल जोड़ें",
+    "addPost": "पदाधिकारी जोड़ें",
+    "postTitle": "पद का नाम (उदा., अध्यक्ष)",
+    "selectPerson": "सदस्य चुनें",
+    "noBearers": "अभी कोई पदाधिकारी सूचीबद्ध नहीं",
+    "noSubgroups": "अभी कोई उप-मंडल नहीं"
+  },
+  "businesses": {
+    "title": "समाज व्यवसाय",
+    "searchPlaceholder": "फर्म या व्यवसाय प्रकार खोजें...",
+    "allTypes": "सभी प्रकार",
+    "addFirm": "व्यवसाय जोड़ें",
+    "firmName": "व्यवसाय / फर्म का नाम",
+    "firmType": "श्रेणी / प्रकार",
+    "address": "पता",
+    "phone": "व्यवसाय फ़ोन",
+    "logo": "लोगो (वैकल्पिक)",
+    "saved": "व्यवसाय सहेजा गया",
+    "emptyTitle": "कोई व्यवसाय नहीं मिला",
+    "emptyDesc": "अपना व्यवसाय जोड़ें या खोज बदलें।"
+  },
+  "search": {
+    "title": "वैश्विक खोज",
+    "placeholder": "अंग्रेज़ी, गुजराती या हिंदी में सदस्य, फर्म या मंडल खोजें...",
+    "emptyTitle": "समाज में खोजें",
+    "emptyDesc": "नाम, स्थानीय लिपि नाम, फर्म या मंडल लिखें।"
+  },
+  "blood": {
+    "title": "रक्तदाता निर्देशिका",
+    "subtitle": "रक्तदान करने के इच्छुक सत्यापित सदस्य",
+    "emptyTitle": "कोई रक्तदाता नहीं मिला",
+    "emptyDesc": "दूसरा रक्त समूह या क्षेत्र चुनें।"
+  },
+  "profile": {
+    "title": "मेरी प्रोफ़ाइल",
+    "avatarLabel": "प्रोफ़ाइल फ़ोटो",
+    "uploadPhoto": "फ़ोटो अपलोड करें",
+    "saveSuccess": "प्रोफ़ाइल अपडेट हुई",
+    "duplicateTab": "डुप्लीकेट जांच",
+    "checkDuplicates": "डुप्लीकेट जांचें",
+    "phoneMatch": "समान फ़ोन नंबर",
+    "nameMatch": "समान नाम"
   }
 }

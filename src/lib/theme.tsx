@@ -1,29 +1,14 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { syncNativeBars } from '@/lib/capacitor';
-
-export type ThemePreference = 'light' | 'dark' | 'system';
-export type ResolvedTheme = 'light' | 'dark';
-export type FontScale = 'sm' | 'md' | 'lg' | 'xl';
-
-export const THEME_STORAGE_KEY = 'hpc-theme';
-export const FONT_SCALE_STORAGE_KEY = 'hpc-font-scale';
-
-const FONT_SCALE_PX: Record<FontScale, string> = {
-  sm: '14px',
-  md: '16px',
-  lg: '18px',
-  xl: '20px',
-};
-
-interface ThemeContextValue {
-  theme: ThemePreference;
-  resolvedTheme: ResolvedTheme;
-  setTheme: (theme: ThemePreference) => void;
-  fontScale: FontScale;
-  setFontScale: (scale: FontScale) => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+import {
+  FONT_SCALE_PX,
+  FONT_SCALE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  ThemeContext,
+  type FontScale,
+  type ResolvedTheme,
+  type ThemePreference,
+} from '@/lib/themeContext';
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -120,12 +105,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme(): ThemeContextValue {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error('useTheme must be used within ThemeProvider');
-  }
-  return ctx;
 }

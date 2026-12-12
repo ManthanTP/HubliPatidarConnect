@@ -41,4 +41,28 @@ Per PRD Section 9, users can **never** elevate their own `role`, `status`, or `i
 
 ## Subsequent Admins & Managers
 
-Once the first admin is active, promote or approve additional users from `/admin` (backed by audited `approve_member`, `admin_set_role`, and `admin_set_status` RPCs).
+Once the first admin is active:
+
+- Promote additional **managers** by generating a single-use 48-hour invite code (`HPC-M-XXXX-XXXX`) in the **Staff panel → Manager Invites** tab, or via `admin_set_role`.
+- Promote another **admin** only via `admin_set_role` in the Staff panel (never via invite codes).
+
+## Recovering Staff 2FA (If You Lose Your Authenticator Phone)
+
+If `require_staff_mfa` is enabled and you lose access to your TOTP authenticator device, recover access safely via **Supabase Dashboard → SQL Editor**:
+
+1. Look up your `id` in `auth.users` by email or phone.
+2. Remove your enrolled TOTP factors (and optionally disable `require_staff_mfa` temporarily):
+   ```sql
+   BEGIN;
+
+   DELETE FROM auth.mfa_factors
+   WHERE user_id = '<USER_UUID>';
+
+   -- Optional: only if no backup admin has 2FA active
+   UPDATE public.app_settings
+   SET value = 'false'::jsonb
+   WHERE key = 'require_staff_mfa';
+
+   COMMIT;
+   ```
+3. Sign out and sign back in, re-enroll a new authenticator app in **Settings → Two-Factor Authentication (TOTP)**, and re-enable `require_staff_mfa` if desired.

@@ -16,6 +16,14 @@
       "anon": [],
       "authenticated": ["SELECT"]
     },
+    "firms": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "group_posts": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
     "groups": {
       "anon": [],
       "authenticated": ["SELECT"]
@@ -26,7 +34,7 @@
     },
     "person_contacts": {
       "anon": [],
-      "authenticated": ["SELECT"]
+      "authenticated": ["SELECT", "UPDATE"]
     },
     "person_private": {
       "anon": [],
@@ -34,11 +42,23 @@
     },
     "persons": {
       "anon": [],
-      "authenticated": ["SELECT"]
+      "authenticated": ["SELECT", "UPDATE"]
     },
     "profiles": {
       "anon": [],
       "authenticated": ["SELECT", "UPDATE"]
+    },
+    "staff_invites": {
+      "anon": [],
+      "authenticated": ["SELECT"]
+    },
+    "subgroup_members": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
+    },
+    "subgroups": {
+      "anon": [],
+      "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"]
     }
   }
 }

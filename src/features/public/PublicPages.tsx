@@ -7,7 +7,8 @@ import { BrandWaves } from '@/components/BrandWaves';
 import { Icon, ModuleIcon, type ModuleIconName } from '@/components/Icon';
 import { PreferencesBar } from '@/components/PreferencesBar';
 import { SeoHead } from '@/components/SeoHead';
-import { Button, Card, CardContent, PageTransition } from '@/components/ui';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent } from '@/components/ui/Card';
 import { changeAppLanguage, type SupportedLanguage } from '@/i18n';
 import { isNativeApp } from '@/lib/capacitor';
 import { getPublicPath, type PublicPageKey } from '@/lib/seo';
@@ -118,7 +119,7 @@ export function PublicHomePage({ lang = 'en' }: { lang?: SupportedLanguage }) {
 
   return (
     <PublicLayout lang={lang} pageKey="home">
-      <PageTransition className="space-y-10">
+      <div className="space-y-10">
         <Card elevated className="p-6 sm:p-10">
           <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t('publicHome.heroTitle')}</h1>
           <p className="mt-3 max-w-2xl text-base text-muted">{t('publicHome.heroSubtitle')}</p>
@@ -157,7 +158,7 @@ export function PublicHomePage({ lang = 'en' }: { lang?: SupportedLanguage }) {
             ))}
           </div>
         </section>
-      </PageTransition>
+      </div>
     </PublicLayout>
   );
 }
@@ -168,7 +169,7 @@ export function PublicAboutPage({ lang = 'en' }: { lang?: SupportedLanguage }) {
 
   return (
     <PublicLayout lang={lang} pageKey="about">
-      <PageTransition className="space-y-8">
+      <div className="space-y-8">
         <Card elevated className="p-6 sm:p-10">
           <h1 className="text-3xl font-bold text-ink">{t('publicAbout.title')}</h1>
           <p className="mt-3 text-lg font-medium text-magenta">{t('publicAbout.lead')}</p>
@@ -187,7 +188,7 @@ export function PublicAboutPage({ lang = 'en' }: { lang?: SupportedLanguage }) {
             </Card>
           ))}
         </div>
-      </PageTransition>
+      </div>
     </PublicLayout>
   );
 }

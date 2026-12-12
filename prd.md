@@ -39,12 +39,22 @@ Hubli Patidar Connect brand in section 7.
 3. ROLES
 - user: verified member
 - manager: events, notices, wadi calendar, groups/posts,
-  complaint replies, board approvals, content pages
-- admin: everything + verification, roles, imports, backups,
-  audit log, password resets
+  complaint replies, board approvals, content pages. Promoted via
+  time-limited single-use invite codes (staff_invites, 48 h,
+  format HPC-M-XXXX-XXXX) redeemed by an approved user, or via
+  admin_set_role. Managers cannot generate codes or change roles.
+- admin: everything + verification, roles, staff invites, imports,
+  backups, audit log, password resets. Admin role is granted ONLY
+  by an existing admin (admin_set_role) or direct SQL for the
+  first admin — never via any invite code.
 - family head: NOT a role. Flag is_family_head on profiles.
 - Permissions are enforced ONLY by Supabase RLS and SECURITY
-  DEFINER functions. Frontend hiding is UX only.
+  DEFINER functions. Frontend hiding and the hidden staff path are
+  UX/obscurity only.
+- Staff session safety: idle auto sign-out after 30 minutes
+  (configurable in app_settings) and optional TOTP MFA (aal2
+  required on staff routes and staff RPCs when require_staff_mfa
+  is enabled).
 
 4. AUTH AND VERIFICATION
 - Login with email OR mobile number + password.
@@ -72,6 +82,13 @@ Hubli Patidar Connect brand in section 7.
   Edge Function (verifies caller is approved admin before using
   the service role). User must change it at next login.
 - Session: logout clears all caches, tokens, and history.
+- Manager invite codes: admins generate single-use 48-hour codes
+  (stored hashed in staff_invites); approved users redeem via
+  rate-limited RPC redeem_staff_code (5 attempts/hour, generic
+  error, failed attempts audited).
+- Staff MFA: optional TOTP enrollment via Supabase Auth MFA for
+  managers and admins, enforced via aal2 when require_staff_mfa
+  is true.
 
 5. FEATURES
 
@@ -221,11 +238,13 @@ PRIVATE (noindex)
  /app/links /app/search /app/emergency /app/board
  /app/board/new /app/complaints /app/complaints/new
  /app/id-card /app/scan /app/profile /app/settings
-ADMIN (noindex, role guarded + RLS)
- /admin /admin/users /admin/groups /admin/events /admin/notices
- /admin/wadi /admin/complaints /admin/banners /admin/links
- /admin/pages /admin/import /admin/export /admin/backup
- /admin/activity /admin/app-version /admin/public-content
+STAFF PANEL (noindex, hidden base path STAFF_BASE_PATH from
+VITE_STAFF_PATH, default /hpc-staff, role guarded + RLS; returns
+standard 404 to unauthorized users; excluded from sitemap and
+robots.txt)
+ <STAFF_BASE_PATH> and subroutes: users, groups, events, notices,
+ wadi, complaints, banners, links, pages, import, export, backup,
+ activity, app-version, public-content, invites, settings
 Capacitor app opens at /app (skip the public site).
 
 7. BRAND AND DESIGN SYSTEM
@@ -414,8 +433,14 @@ Indexes: all foreign keys, pg_trgm GIN on names and firm names,
   data and complaints never cached.
 - Storage policies: own folder uploads; event-photos manager
   only. Upload limits enforced client and server.
-- Rate limits on signup, family code lookup, password reset,
-  board posts.
+- Rate limits on signup, family code lookup, staff invite code
+  redemption (5/hour), password reset, board posts.
+- staff_invites: hashes stored only (never plaintext); zero access
+  for anon or normal users; admins only; failed redemptions
+  audited.
+- Staff session safety: 30-min idle auto sign-out; optional aal2
+  MFA check inside is_admin / is_manager_or_admin when
+  require_staff_mfa is enabled.
 - Audit log is append-only; no update/delete policy.
 - Sanitize all rich text. No raw HTML.
 - Security headers on Vercel (CSP, X-Content-Type-Options,

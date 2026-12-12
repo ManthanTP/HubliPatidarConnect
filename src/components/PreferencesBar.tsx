@@ -9,7 +9,7 @@ import {
   type SupportedLanguage,
 } from '@/i18n';
 import { cn } from '@/lib/cn';
-import { useTheme, type FontScale, type ThemePreference } from '@/lib/theme';
+import { useTheme, type FontScale, type ThemePreference } from '@/lib/themeContext';
 
 interface PreferencesBarProps {
   compact?: boolean;

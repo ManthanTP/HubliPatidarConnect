@@ -1,33 +1,57 @@
+import { Suspense, type ReactNode } from 'react';
 import type { RouteRecord } from 'vite-react-ssg';
 import { App } from '@/App';
-import { AppShell } from '@/components/AppShell';
-import { AdminPage } from '@/features/admin/AdminPage';
-import { FamilyApprovalsPage } from '@/features/admin/FamilyApprovalsPage';
-import { AppHomePage } from '@/features/app/AppHomePage';
-import { LoginPage } from '@/features/auth/LoginPage';
+import { PublicAboutPage, PublicHomePage } from '@/features/public/PublicPages';
+import { STAFF_ROUTE_SEGMENT } from '@/lib/staffConfig';
 import {
+  AdminPage,
+  AppHomePage,
+  AppShell,
+  BloodDonorsPage,
+  BusinessesPage,
+  ChangePasswordPage,
+  CommitteePage,
+  FamilyApprovalsPage,
+  GroupsPage,
+  HealthPage,
+  LoginPage,
+  MemberDetailPage,
+  MembersPage,
+  PendingPage,
+  PrivateProviders,
+  ProfilePage,
   PublicOnlyRoute,
+  RejectedPage,
   RequireApprovedMember,
   RequireRole,
+  RequireStaffRoute,
   RequireStatusRoute,
-} from '@/features/auth/RouteGuards';
-import { SignupPage } from '@/features/auth/SignupPage';
-import {
-  ChangePasswordPage,
-  PendingPage,
-  RejectedPage,
+  SearchPage,
+  SettingsPage,
+  SignupPage,
   SuspendedPage,
-} from '@/features/auth/StatusPages';
-import { HealthPage } from '@/features/health/HealthPage';
-import { PublicAboutPage, PublicHomePage } from '@/features/public/PublicPages';
+} from '@/routes/lazyPages';
 import { NotFoundPage } from '@/routes/NotFoundPage';
+
+function withPrivateProviders(node: ReactNode) {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-bg text-sm font-medium text-muted">
+          Loading...
+        </div>
+      }
+    >
+      <PrivateProviders>{node}</PrivateProviders>
+    </Suspense>
+  );
+}
 
 export const routes: RouteRecord[] = [
   {
     path: '/',
     element: <App />,
     children: [
-      // Prerendered public routes (en, gu, hi)
       { index: true, element: <PublicHomePage lang="en" /> },
       { path: 'about', element: <PublicAboutPage lang="en" /> },
       { path: 'gu', element: <PublicHomePage lang="gu" /> },
@@ -35,130 +59,215 @@ export const routes: RouteRecord[] = [
       { path: 'hi', element: <PublicHomePage lang="hi" /> },
       { path: 'hi/about', element: <PublicAboutPage lang="hi" /> },
 
-      // Auth & status routes (noindex)
       {
         path: 'login',
-        element: (
+        element: withPrivateProviders(
           <PublicOnlyRoute>
             <LoginPage />
-          </PublicOnlyRoute>
+          </PublicOnlyRoute>,
         ),
       },
       {
         path: 'signup',
-        element: (
+        element: withPrivateProviders(
           <PublicOnlyRoute>
             <SignupPage />
-          </PublicOnlyRoute>
+          </PublicOnlyRoute>,
         ),
       },
       {
         path: 'pending',
-        element: (
+        element: withPrivateProviders(
           <RequireStatusRoute allowedStatus="pending">
             <PendingPage />
-          </RequireStatusRoute>
+          </RequireStatusRoute>,
         ),
       },
       {
         path: 'rejected',
-        element: (
+        element: withPrivateProviders(
           <RequireStatusRoute allowedStatus="rejected">
             <RejectedPage />
-          </RequireStatusRoute>
+          </RequireStatusRoute>,
         ),
       },
       {
         path: 'suspended',
-        element: (
+        element: withPrivateProviders(
           <RequireStatusRoute allowedStatus="suspended">
             <SuspendedPage />
-          </RequireStatusRoute>
+          </RequireStatusRoute>,
         ),
       },
       {
         path: 'change-password',
-        element: (
+        element: withPrivateProviders(
           <RequireStatusRoute allowedStatus="approved" requirePasswordChange>
             <ChangePasswordPage />
-          </RequireStatusRoute>
+          </RequireStatusRoute>,
         ),
       },
 
-      // Private member app routes (noindex)
       {
         path: 'app',
-        element: (
+        element: withPrivateProviders(
           <RequireApprovedMember>
             <AppShell>
               <AppHomePage />
             </AppShell>
-          </RequireApprovedMember>
+          </RequireApprovedMember>,
         ),
       },
       {
         path: 'app/members',
-        element: (
+        element: withPrivateProviders(
           <RequireApprovedMember>
             <AppShell>
-              <AppHomePage />
+              <MembersPage />
             </AppShell>
-          </RequireApprovedMember>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/members/:id',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <MemberDetailPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/groups',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <GroupsPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/groups/:id',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <GroupsPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/committee',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <CommitteePage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/businesses',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <BusinessesPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/search',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <SearchPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/blood-donors',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <BloodDonorsPage />
+            </AppShell>
+          </RequireApprovedMember>,
+        ),
+      },
+      {
+        path: 'app/profile',
+        element: withPrivateProviders(
+          <RequireApprovedMember>
+            <AppShell>
+              <ProfilePage />
+            </AppShell>
+          </RequireApprovedMember>,
         ),
       },
       {
         path: 'app/family',
-        element: (
+        element: withPrivateProviders(
           <RequireApprovedMember>
             <AppShell>
               <AppHomePage />
             </AppShell>
-          </RequireApprovedMember>
+          </RequireApprovedMember>,
         ),
       },
       {
         path: 'app/events',
-        element: (
+        element: withPrivateProviders(
           <RequireApprovedMember>
             <AppShell>
               <AppHomePage />
             </AppShell>
-          </RequireApprovedMember>
+          </RequireApprovedMember>,
         ),
       },
       {
         path: 'app/family-approvals',
-        element: (
+        element: withPrivateProviders(
           <RequireApprovedMember>
             <RequireRole requireFamilyHead>
               <AppShell>
                 <FamilyApprovalsPage />
               </AppShell>
             </RequireRole>
-          </RequireApprovedMember>
+          </RequireApprovedMember>,
         ),
       },
 
-      // Admin routes (noindex, role-guarded)
       {
-        path: 'admin',
-        element: (
+        path: 'app/settings',
+        element: withPrivateProviders(
           <RequireApprovedMember>
-            <RequireRole roles={['admin']}>
-              <AppShell>
-                <AdminPage />
-              </AppShell>
-            </RequireRole>
-          </RequireApprovedMember>
+            <AppShell>
+              <SettingsPage />
+            </AppShell>
+          </RequireApprovedMember>,
         ),
       },
 
-      // Dev-only health check
+      {
+        path: STAFF_ROUTE_SEGMENT,
+        element: withPrivateProviders(
+          <RequireStaffRoute>
+            <AppShell>
+              <AdminPage />
+            </AppShell>
+          </RequireStaffRoute>,
+        ),
+      },
+
       ...(import.meta.env.DEV
         ? [
             {
               path: 'health',
-              element: <HealthPage />,
+              element: withPrivateProviders(<HealthPage />),
             },
           ]
         : []),

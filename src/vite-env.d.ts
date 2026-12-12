@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
   readonly VITE_ALLOW_INDEXING?: string;
   readonly VITE_SITE_URL?: string;
+  readonly VITE_STAFF_PATH?: string;
 }
 
 interface ImportMeta {

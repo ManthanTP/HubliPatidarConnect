@@ -167,6 +167,83 @@ export type Database = {
           },
         ]
       }
+      firms: {
+        Row: {
+          address: string | null
+          created_at: string
+          firm_name: string
+          firm_type: string
+          id: string
+          logo_url: string | null
+          person_id: string
+          phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          created_at?: string
+          firm_name: string
+          firm_type: string
+          id?: string
+          logo_url?: string | null
+          person_id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          firm_name?: string
+          firm_type?: string
+          id?: string
+          logo_url?: string | null
+          person_id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      group_posts: {
+        Row: {
+          created_at: string
+          group_id: string
+          id: string
+          is_public: boolean
+          person_id: string
+          post_title: string
+          sort_order: number
+          subgroup_id: string | null
+          term_end: string | null
+          term_start: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          group_id: string
+          id?: string
+          is_public?: boolean
+          person_id: string
+          post_title: string
+          sort_order?: number
+          subgroup_id?: string | null
+          term_end?: string | null
+          term_start?: string | null
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          id?: string
+          is_public?: boolean
+          person_id?: string
+          post_title?: string
+          sort_order?: number
+          subgroup_id?: string | null
+          term_end?: string | null
+          term_start?: string | null
+        }
+        Relationships: []
+      }
       groups: {
         Row: {
           id: string
@@ -453,11 +530,107 @@ export type Database = {
           },
         ]
       }
+      staff_invites: {
+        Row: {
+          code_hash: string
+          created_at: string
+          created_by: string
+          expires_at: string
+          id: string
+          max_uses: number
+          note: string | null
+          revoked_at: string | null
+          target_role: Database["public"]["Enums"]["app_role"]
+          used_at: string | null
+          used_by: string | null
+        }
+        Insert: {
+          code_hash: string
+          created_at?: string
+          created_by: string
+          expires_at?: string
+          id?: string
+          max_uses?: number
+          note?: string | null
+          revoked_at?: string | null
+          target_role?: Database["public"]["Enums"]["app_role"]
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          code_hash?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          id?: string
+          max_uses?: number
+          note?: string | null
+          revoked_at?: string | null
+          target_role?: Database["public"]["Enums"]["app_role"]
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: []
+      }
+      subgroup_members: {
+        Row: {
+          created_at: string
+          person_id: string
+          role_title: string | null
+          subgroup_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          person_id: string
+          role_title?: string | null
+          subgroup_id: string
+        }
+        Update: {
+          created_at?: string
+          person_id?: string
+          role_title?: string | null
+          subgroup_id?: string
+        }
+        Relationships: []
+      }
+      subgroups: {
+        Row: {
+          created_at: string
+          group_id: string
+          id: string
+          name_en: string
+          name_gu: string
+          name_hi: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          group_id: string
+          id?: string
+          name_en: string
+          name_gu: string
+          name_hi: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          id?: string
+          name_en?: string
+          name_gu?: string
+          name_hi?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      admin_merge_persons: {
+        Args: { p_source_person_id: string; p_target_person_id: string }
+        Returns: Json
+      }
       admin_set_role: {
         Args: {
           p_profile_id: string
@@ -488,7 +661,23 @@ export type Database = {
         }
         Returns: Json
       }
+      create_staff_invite: {
+        Args: { p_expires_hours?: number; p_note?: string }
+        Returns: Json
+      }
+      detect_duplicate_persons: {
+        Args: { p_full_name: string; p_phone?: string }
+        Returns: {
+          family_id: string
+          full_name: string
+          name_similarity: number
+          person_id: string
+          phone_match: boolean
+        }[]
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff_account: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff_mfa_satisfied: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_approved: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_manager_or_admin: {
         Args: Record<PropertyKey, never>
@@ -512,7 +701,24 @@ export type Database = {
         Returns: Database["public"]["Enums"]["app_role"]
       }
       normalize_phone: { Args: { p_raw: string }; Returns: string }
+      redeem_staff_code: { Args: { p_code: string }; Returns: Json }
       reject_member: { Args: { p_profile_id: string }; Returns: Json }
+      revoke_staff_invite: { Args: { p_invite_id: string }; Returns: Json }
+      search_all: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          entity_id: string
+          entity_type: string
+          meta: string
+          score: number
+          subtitle: string
+          title: string
+        }[]
+      }
+      staff_assign_person_group: {
+        Args: { p_group_id: string; p_person_id: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_language: "en" | "gu" | "hi"

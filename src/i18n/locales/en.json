@@ -28,10 +28,16 @@
     "family": "Family",
     "events": "Events",
     "more": "More",
-    "admin": "Admin",
+    "admin": "Staff panel",
+    "staffPanel": "Staff panel",
     "approvals": "Approvals",
     "familyApprovals": "Family Approvals",
     "passwordResets": "Reset Passwords",
+    "businesses": "Businesses",
+    "search": "Search",
+    "bloodDonors": "Blood Donors",
+    "committee": "Committee",
+    "profile": "My Profile",
     "settings": "Preferences"
   },
   "preferences": {
@@ -44,7 +50,10 @@
     "fontSmall": "Small",
     "fontDefault": "Default",
     "fontLarge": "Large",
-    "fontExtraLarge": "Extra Large"
+    "fontExtraLarge": "Extra Large",
+    "hidePhone": "Hide my mobile number from other families",
+    "haptics": "Haptic feedback",
+    "reminders": "Event push reminders"
   },
   "health": {
     "title": "System Health Check",
@@ -157,7 +166,42 @@
     "resetButton": "Set Temporary Password",
     "resetSuccess": "Temporary password set. Member must change it on next login.",
     "familyHeadTitle": "Pending Members in Your Family",
-    "familyHeadSubtitle": "Approve or reject pending members who joined using your family code."
+    "familyHeadSubtitle": "Approve or reject pending members who joined using your family code.",
+    "invitesTab": "Manager Invites",
+    "securityTab": "Staff Security",
+    "inviteNoteLabel": "Note (e.g., Committee Member Name)",
+    "generateInvite": "Generate Manager Code",
+    "inviteGeneratedTitle": "Copy Manager Invite Code",
+    "inviteGeneratedWarn": "This code is shown only once and expires in 48 hours.",
+    "copyCode": "Copy Code",
+    "copiedCode": "Copied to clipboard",
+    "shareWhatsapp": "Share on WhatsApp",
+    "revoke": "Revoke",
+    "inviteActive": "Active",
+    "inviteUsed": "Used",
+    "inviteExpired": "Expired",
+    "inviteRevoked": "Revoked",
+    "requireMfaLabel": "Require 2FA (TOTP) for all Staff",
+    "idleTimeoutLabel": "Staff Idle Timeout (minutes)",
+    "saveSecurity": "Save Security Settings",
+    "securitySaved": "Staff security settings saved"
+  },
+  "staff": {
+    "haveCodeTitle": "Have a staff code?",
+    "haveCodeSubtitle": "Enter a single-use manager invite code issued by an administrator.",
+    "codePlaceholder": "HPC-M-XXXX-XXXX",
+    "redeemButton": "Redeem Code",
+    "redeemSuccess": "Promoted to Manager. Staff panel is now available.",
+    "mfaTitle": "Two-Factor Authentication (TOTP)",
+    "mfaSubtitle": "Protect your staff account with an authenticator app.",
+    "mfaEnroll": "Enable 2FA Authenticator",
+    "mfaVerifyPrompt": "Enter the 6-digit code from your authenticator app.",
+    "mfaCodeLabel": "6-digit Authenticator Code",
+    "mfaVerifyButton": "Verify 2FA",
+    "mfaEnabled": "2FA Enabled",
+    "mfaDisable": "Disable 2FA",
+    "mfaRequiredGate": "Two-factor verification is required for staff access.",
+    "idleSignedOut": "Signed out due to staff inactivity."
   },
   "modules": {
     "members": "Members",
@@ -166,5 +210,74 @@
     "wadiCalendar": "Wadi Calendar",
     "businesses": "Businesses",
     "notices": "Notices"
+  },
+  "directory": {
+    "title": "Members Directory",
+    "searchPlaceholder": "Search name, area, or firm...",
+    "allGroups": "All Groups",
+    "allSubgroups": "All Sub-groups",
+    "allBloodGroups": "All Blood Groups",
+    "areaPlaceholder": "Filter by area",
+    "loadMore": "Load More",
+    "emptyTitle": "No members found",
+    "emptyDesc": "Try clearing your filters or search query.",
+    "phoneHidden": "Phone hidden",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "assignGroup": "Assign Fixed Group",
+    "groupAssigned": "Group updated",
+    "bloodGroup": "Blood Group",
+    "bloodDonor": "Blood Donor",
+    "occupation": "Occupation",
+    "area": "Area",
+    "firms": "Businesses"
+  },
+  "groups": {
+    "title": "Samaj Groups & Mandals",
+    "officeBearers": "Office Bearers",
+    "subgroups": "Sub-groups",
+    "committeeTitle": "Samaj Committee",
+    "addSubgroup": "Add Sub-group",
+    "addPost": "Add Office Bearer",
+    "postTitle": "Post Title (e.g., President)",
+    "selectPerson": "Select Member",
+    "noBearers": "No office bearers listed yet",
+    "noSubgroups": "No sub-groups added yet"
+  },
+  "businesses": {
+    "title": "Samaj Businesses",
+    "searchPlaceholder": "Search firm or business type...",
+    "allTypes": "All Types",
+    "addFirm": "Add Business",
+    "firmName": "Business / Firm Name",
+    "firmType": "Category / Type",
+    "address": "Address",
+    "phone": "Business Phone",
+    "logo": "Logo (optional)",
+    "saved": "Business saved",
+    "emptyTitle": "No businesses found",
+    "emptyDesc": "Add your family business or adjust your search."
+  },
+  "search": {
+    "title": "Global Search",
+    "placeholder": "Search members, firms, or groups in English, Gujarati, or Hindi...",
+    "emptyTitle": "Search the Samaj",
+    "emptyDesc": "Type a name, local script name, firm, or mandal."
+  },
+  "blood": {
+    "title": "Blood Donor Directory",
+    "subtitle": "Verified members willing to donate blood",
+    "emptyTitle": "No matching blood donors",
+    "emptyDesc": "Try another blood group or area."
+  },
+  "profile": {
+    "title": "My Profile",
+    "avatarLabel": "Profile Photo",
+    "uploadPhoto": "Upload Photo",
+    "saveSuccess": "Profile updated",
+    "duplicateTab": "Duplicate Check",
+    "checkDuplicates": "Check Duplicates",
+    "phoneMatch": "Exact Phone Match",
+    "nameMatch": "Similar Name"
   }
 }

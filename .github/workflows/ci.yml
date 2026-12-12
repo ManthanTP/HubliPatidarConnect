@@ -42,6 +42,9 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
           VITE_ALLOW_INDEXING: 'false'
 
+      - name: Check public bundle size (< 150 KB gzip)
+        run: npm run check:bundle
+
   rls:
     name: Supabase RLS & Grants Suite
     runs-on: ubuntu-latest

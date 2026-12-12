@@ -1,11 +1,16 @@
 import { Browser } from '@capacitor/browser';
 import {
+  Building2,
   Calendar,
+  Droplet,
   Home,
   LogOut,
   Menu,
+  Search,
+  Settings,
   ShieldCheck,
   TreePine,
+  User,
   Users,
   UserCheck,
   WifiOff,
@@ -17,10 +22,12 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { Icon } from '@/components/Icon';
 import { PreferencesBar } from '@/components/PreferencesBar';
 import { Button, Dialog, Sheet, useToast } from '@/components/ui';
-import { useAuth } from '@/features/auth/AuthContext';
+import { useAuth } from '@/features/auth/authHooks';
+import { StaffIdleWatcher } from '@/features/staff/StaffIdleWatcher';
 import { isNativeApp, useAndroidBackButton, useNetworkStatus } from '@/lib/capacitor';
 import { cn } from '@/lib/cn';
 import { checkForcedAppUpdate, type ForcedUpdateStatus } from '@/lib/forcedUpdate';
+import { STAFF_BASE_PATH } from '@/lib/staffConfig';
 
 interface NavItem {
   to: string;
@@ -35,6 +42,15 @@ const PRIMARY_TABS: NavItem[] = [
   { to: '/app/family', labelKey: 'nav.family', icon: TreePine },
   { to: '/app/events', labelKey: 'nav.events', icon: Calendar },
   { to: '/app/more', labelKey: 'nav.more', icon: Menu },
+];
+
+const SECONDARY_NAV: NavItem[] = [
+  { to: '/app/search', labelKey: 'nav.search', icon: Search },
+  { to: '/app/businesses', labelKey: 'nav.businesses', icon: Building2 },
+  { to: '/app/groups', labelKey: 'groups.title', icon: Users },
+  { to: '/app/blood-donors', labelKey: 'nav.bloodDonors', icon: Droplet },
+  { to: '/app/committee', labelKey: 'nav.committee', icon: ShieldCheck },
+  { to: '/app/profile', labelKey: 'nav.profile', icon: User },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -85,10 +101,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   const canReviewFamily = profile?.is_family_head || profile?.role === 'admin';
-  const isAdmin = profile?.role === 'admin';
+  const isStaff = profile?.role === 'manager' || profile?.role === 'admin';
 
   return (
     <div className="min-h-screen bg-bg text-ink">
+      <StaffIdleWatcher />
+
       {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-surface p-4 md:flex">
         <Link to="/app" className="mb-6 flex items-center px-2">
@@ -113,6 +131,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             </NavLink>
           ))}
 
+          {SECONDARY_NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-3 rounded-button px-3.5 py-2 text-sm font-medium transition-colors',
+                  isActive ? 'bg-surface-alt text-magenta' : 'text-ink hover:bg-surface-alt/70',
+                )
+              }
+            >
+              <Icon icon={item.icon} size={17} />
+              <span>{t(item.labelKey)}</span>
+            </NavLink>
+          ))}
+
           {canReviewFamily ? (
             <NavLink
               to="/app/family-approvals"
@@ -128,9 +162,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             </NavLink>
           ) : null}
 
-          {isAdmin ? (
+          <NavLink
+            to="/app/settings"
+            className={({ isActive }) =>
+              cn(
+                'flex items-center gap-3 rounded-button px-3.5 py-2.5 text-sm font-semibold transition-colors',
+                isActive ? 'bg-surface-alt text-magenta' : 'text-ink hover:bg-surface-alt/70',
+              )
+            }
+          >
+            <Icon icon={Settings} size={18} />
+            <span>{t('nav.settings')}</span>
+          </NavLink>
+
+          {isStaff ? (
             <NavLink
-              to="/admin"
+              to={STAFF_BASE_PATH}
               className={({ isActive }) =>
                 cn(
                   'flex items-center gap-3 rounded-button px-3.5 py-2.5 text-sm font-semibold transition-colors',
@@ -139,7 +186,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               }
             >
               <Icon icon={ShieldCheck} size={18} />
-              <span>{t('nav.admin')}</span>
+              <span>{t('nav.staffPanel')}</span>
             </NavLink>
           ) : null}
         </nav>
@@ -162,7 +209,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col md:pl-64">
-        {/* Top Mobile Header */}
         <header className="pt-safe sticky top-0 z-20 border-b border-border bg-surface/95 backdrop-blur md:hidden">
           <div className="flex items-center justify-between px-4 py-2.5">
             <Link to="/app" className="flex items-center">
@@ -172,7 +218,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        {/* Network Offline Banner */}
         {!isOnline ? (
           <div
             role="status"
@@ -186,7 +231,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-10">{children}</main>
       </div>
 
-      {/* Mobile Bottom Tab Bar (PRD 7.6 & N2) */}
+      {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Bottom tabs"
         className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface md:hidden"
@@ -233,6 +278,20 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sheet open={moreOpen} onOpenChange={setMoreOpen} title={t('nav.more')}>
         <div className="space-y-4">
           <div className="space-y-2">
+            {SECONDARY_NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => {
+                  setMoreOpen(false);
+                }}
+                className="flex items-center gap-3 rounded-button border border-border bg-bg px-4 py-3 text-sm font-semibold text-ink hover:bg-surface-alt"
+              >
+                <Icon icon={item.icon} size={18} className="text-magenta" />
+                {t(item.labelKey)}
+              </Link>
+            ))}
+
             {canReviewFamily ? (
               <Link
                 to="/app/family-approvals"
@@ -246,16 +305,27 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             ) : null}
 
-            {isAdmin ? (
+            <Link
+              to="/app/settings"
+              onClick={() => {
+                setMoreOpen(false);
+              }}
+              className="flex items-center gap-3 rounded-button border border-border bg-bg px-4 py-3 text-sm font-semibold text-ink hover:bg-surface-alt"
+            >
+              <Icon icon={Settings} size={18} className="text-magenta" />
+              {t('nav.settings')}
+            </Link>
+
+            {isStaff ? (
               <Link
-                to="/admin"
+                to={STAFF_BASE_PATH}
                 onClick={() => {
                   setMoreOpen(false);
                 }}
                 className="flex items-center gap-3 rounded-button border border-border bg-bg px-4 py-3 text-sm font-semibold text-ink hover:bg-surface-alt"
               >
                 <Icon icon={ShieldCheck} size={18} className="text-magenta" />
-                {t('nav.admin')}
+                {t('nav.staffPanel')}
               </Link>
             ) : null}
           </div>
@@ -278,7 +348,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </Sheet>
 
-      {/* Forced Update Blocking Screen (PRD F35) */}
+      {/* Forced Update Blocking Screen */}
       <Dialog
         open={Boolean(updateStatus?.updateRequired)}
         onOpenChange={() => {}}

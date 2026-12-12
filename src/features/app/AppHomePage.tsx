@@ -11,14 +11,15 @@ import {
   CardTitle,
   PageTransition,
 } from '@/components/ui';
-import { useAuth } from '@/features/auth/AuthContext';
+import { useAuth } from '@/features/auth/authHooks';
+import { STAFF_BASE_PATH } from '@/lib/staffConfig';
 
 const MODULES: { icon: ModuleIconName; labelKey: string; to: string }[] = [
   { icon: 'members', labelKey: 'modules.members', to: '/app/members' },
   { icon: 'family-tree', labelKey: 'modules.familyTree', to: '/app/family' },
   { icon: 'events', labelKey: 'modules.events', to: '/app/events' },
   { icon: 'wadi-calendar', labelKey: 'modules.wadiCalendar', to: '/app' },
-  { icon: 'businesses', labelKey: 'modules.businesses', to: '/app' },
+  { icon: 'businesses', labelKey: 'modules.businesses', to: '/app/businesses' },
   { icon: 'notices', labelKey: 'modules.notices', to: '/app' },
 ];
 
@@ -53,14 +54,16 @@ export function AppHomePage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted">{t('appHome.comingSoon')}</p>
-          {profile?.is_family_head || profile?.role === 'admin' ? (
+          {profile?.is_family_head || profile?.role === 'admin' || profile?.role === 'manager' ? (
             <div className="flex flex-wrap gap-3">
-              <Button asChild variant="outline" size="sm">
-                <Link to="/app/family-approvals">{t('appHome.pendingFamilyApprovals')}</Link>
-              </Button>
-              {profile.role === 'admin' ? (
+              {profile.is_family_head || profile.role === 'admin' ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/app/family-approvals">{t('appHome.pendingFamilyApprovals')}</Link>
+                </Button>
+              ) : null}
+              {profile.role === 'admin' || profile.role === 'manager' ? (
                 <Button asChild variant="primary" size="sm">
-                  <Link to="/admin">{t('nav.admin')}</Link>
+                  <Link to={STAFF_BASE_PATH}>{t('nav.staffPanel')}</Link>
                 </Button>
               ) : null}
             </div>

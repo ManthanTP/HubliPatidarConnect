@@ -9,7 +9,7 @@ import { BrandWaves } from '@/components/BrandWaves';
 import { PreferencesBar } from '@/components/PreferencesBar';
 import { SeoHead } from '@/components/SeoHead';
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from '@/components/ui';
-import { useAuth } from '@/features/auth/AuthContext';
+import { useAuth } from '@/features/auth/authHooks';
 import { resolveLoginIdentifier } from '@/lib/phoneAuth';
 import { supabase } from '@/lib/supabase';
 

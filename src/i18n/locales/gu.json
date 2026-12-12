@@ -28,10 +28,16 @@
     "family": "કુટુંબ",
     "events": "કાર્યક્રમો",
     "more": "વધુ",
-    "admin": "એડમિન",
+    "admin": "સ્ટાફ પેનલ",
+    "staffPanel": "સ્ટાફ પેનલ",
     "approvals": "મંજૂરીઓ",
     "familyApprovals": "કુટુંબ મંજૂરીઓ",
     "passwordResets": "પાસવર્ડ રીસેટ",
+    "businesses": "વ્યવસાયો",
+    "search": "શોધો",
+    "bloodDonors": "રક્તદાતાઓ",
+    "committee": "સમિતિ",
+    "profile": "મારી પ્રોફાઇલ",
     "settings": "પસંદગીઓ"
   },
   "preferences": {
@@ -44,7 +50,10 @@
     "fontSmall": "નાનું",
     "fontDefault": "મૂળભૂત",
     "fontLarge": "મોટું",
-    "fontExtraLarge": "ખૂબ મોટું"
+    "fontExtraLarge": "ખૂબ મોટું",
+    "hidePhone": "અન્ય કુટુંબોથી મારો મોબાઇલ નંબર છુપાવો",
+    "haptics": "હેપ્ટિક ફીડબેક",
+    "reminders": "કાર્યક્રમ પુશ રિમાઇન્ડર્સ"
   },
   "health": {
     "title": "સિસ્ટમ હેલ્થ ચેક",
@@ -157,7 +166,42 @@
     "resetButton": "કામચલાઉ પાસવર્ડ સેટ કરો",
     "resetSuccess": "કામચલાઉ પાસવર્ડ સેટ થયો. આગામી લોગિનમાં સભ્યે તે બદલવો પડશે.",
     "familyHeadTitle": "તમારા કુટુંબના બાકી સભ્યો",
-    "familyHeadSubtitle": "તમારા ફેમિલી કોડથી જોડાયેલા સભ્યોને મંજૂર અથવા નામંજૂર કરો."
+    "familyHeadSubtitle": "તમારા ફેમિલી કોડથી જોડાયેલા સભ્યોને મંજૂર અથવા નામંજૂર કરો.",
+    "invitesTab": "મેનેજર આમંત્રણો",
+    "securityTab": "સ્ટાફ સુરક્ષા",
+    "inviteNoteLabel": "નોંધ (દા.ત., સમિતિ સભ્યનું નામ)",
+    "generateInvite": "મેનેજર કોડ બનાવો",
+    "inviteGeneratedTitle": "મેનેજર આમંત્રણ કોડ કોપી કરો",
+    "inviteGeneratedWarn": "આ કોડ માત્ર એક જ વાર દેખાશે અને 48 કલાકમાં સમાપ્ત થશે.",
+    "copyCode": "કોડ કોપી કરો",
+    "copiedCode": "ક્લિપબોર્ડ પર કોપી થયું",
+    "shareWhatsapp": "WhatsApp પર શેર કરો",
+    "revoke": "રદ કરો",
+    "inviteActive": "સક્રિય",
+    "inviteUsed": "વપરાયેલ",
+    "inviteExpired": "સમાપ્ત",
+    "inviteRevoked": "રદ કરાયેલ",
+    "requireMfaLabel": "બધા સ્ટાફ માટે 2FA (TOTP) ફરજિયાત કરો",
+    "idleTimeoutLabel": "સ્ટાફ નિષ્ક્રિયતા સમયમર્યાદા (મિનિટ)",
+    "saveSecurity": "સુરક્ષા સેટિંગ્સ સાચવો",
+    "securitySaved": "સ્ટાફ સુરક્ષા સેટિંગ્સ સાચવવામાં આવ્યા"
+  },
+  "staff": {
+    "haveCodeTitle": "સ્ટાફ કોડ છે?",
+    "haveCodeSubtitle": "એડમિન દ્વારા આપવામાં આવેલ એક વખતનો મેનેજર આમંત્રણ કોડ દાખલ કરો.",
+    "codePlaceholder": "HPC-M-XXXX-XXXX",
+    "redeemButton": "કોડ વાપરો",
+    "redeemSuccess": "મેનેજર તરીકે પ્રમોટ થયા. સ્ટાફ પેનલ હવે ઉપલબ્ધ છે.",
+    "mfaTitle": "ટુ-ફેક્ટર પ્રમાણીકરણ (TOTP)",
+    "mfaSubtitle": "ઓથેન્ટિકેટર એપ વડે તમારા સ્ટાફ ખાતાને સુરક્ષિત કરો.",
+    "mfaEnroll": "2FA ઓથેન્ટિકેટર સક્રિય કરો",
+    "mfaVerifyPrompt": "તમારી ઓથેન્ટિકેટર એપમાંથી 6-અંકનો કોડ દાખલ કરો.",
+    "mfaCodeLabel": "6-અંકનો ઓથેન્ટિકેટર કોડ",
+    "mfaVerifyButton": "2FA ચકાસો",
+    "mfaEnabled": "2FA સક્રિય છે",
+    "mfaDisable": "2FA બંધ કરો",
+    "mfaRequiredGate": "સ્ટાફ એક્સેસ માટે ટુ-ફેક્ટર ચકાસણી જરૂરી છે.",
+    "idleSignedOut": "નિષ્ક્રિયતાને કારણે સાઇન આઉટ થયું."
   },
   "modules": {
     "members": "સભ્યો",
@@ -166,5 +210,74 @@
     "wadiCalendar": "વાડી કેલેન્ડર",
     "businesses": "વ્યવસાયો",
     "notices": "સૂચનાઓ"
+  },
+  "directory": {
+    "title": "સભ્ય ડિરેક્ટરી",
+    "searchPlaceholder": "નામ, વિસ્તાર અથવા પેઢી શોધો...",
+    "allGroups": "બધા મંડળો",
+    "allSubgroups": "બધા પેટા-મંડળો",
+    "allBloodGroups": "બધા બ્લડ ગ્રુપ",
+    "areaPlaceholder": "વિસ્તાર મુજબ ફિલ્ટર",
+    "loadMore": "વધુ લોડ કરો",
+    "emptyTitle": "કોઈ સભ્ય મળ્યો નથી",
+    "emptyDesc": "તમારા ફિલ્ટર અથવા શોધ શબ્દ બદલીને પ્રયાસ કરો.",
+    "phoneHidden": "નંબર છુપાવેલ છે",
+    "call": "કૉલ",
+    "whatsapp": "WhatsApp",
+    "assignGroup": "મંડળ સોંપો",
+    "groupAssigned": "મંડળ અપડેટ થયું",
+    "bloodGroup": "બ્લડ ગ્રુપ",
+    "bloodDonor": "રક્તદાતા",
+    "occupation": "વ્યવસાય / કામકાજ",
+    "area": "વિસ્તાર",
+    "firms": "વ્યવસાયો"
+  },
+  "groups": {
+    "title": "સમાજ મંડળો",
+    "officeBearers": "હોદ્દેદારો",
+    "subgroups": "પેટા-મંડળો",
+    "committeeTitle": "સમાજ સમિતિ",
+    "addSubgroup": "પેટા-મંડળ ઉમેરો",
+    "addPost": "હોદ્દેદાર ઉમેરો",
+    "postTitle": "હોદ્દાનું નામ (દા.ત., પ્રમુખ)",
+    "selectPerson": "સભ્ય પસંદ કરો",
+    "noBearers": "હજુ કોઈ હોદ્દેદાર ઉમેરેલ નથી",
+    "noSubgroups": "હજુ કોઈ પેટા-મંડળ નથી"
+  },
+  "businesses": {
+    "title": "સમાજ વ્યવસાયો",
+    "searchPlaceholder": "પેઢી અથવા વ્યવસાય પ્રકાર શોધો...",
+    "allTypes": "બધા પ્રકારો",
+    "addFirm": "વ્યવસાય ઉમેરો",
+    "firmName": "પેઢી / વ્યવસાયનું નામ",
+    "firmType": "શ્રેણી / પ્રકાર",
+    "address": "સરનામું",
+    "phone": "વ્યવસાય ફોન",
+    "logo": "લોગો (વૈકલ્પિક)",
+    "saved": "વ્યવસાય સાચવ્યો",
+    "emptyTitle": "કોઈ વ્યવસાય મળ્યો નથી",
+    "emptyDesc": "તમારો વ્યવસાય ઉમેરો અથવા શોધ બદલો."
+  },
+  "search": {
+    "title": "વૈશ્વિક શોધ",
+    "placeholder": "અંગ્રેજી, ગુજરાતી અથવા હિન્દીમાં સભ્ય, પેઢી કે મંડળ શોધો...",
+    "emptyTitle": "સમાજમાં શોધો",
+    "emptyDesc": "નામ, સ્થાનિક લિપિ નામ, પેઢી અથવા મંડળ લખો."
+  },
+  "blood": {
+    "title": "રક્તદાતા ડિરેક્ટરી",
+    "subtitle": "રક્તદાન કરવા ઇચ્છુક ચકાસાયેલ સભ્યો",
+    "emptyTitle": "કોઈ રક્તદાતા મળ્યો નથી",
+    "emptyDesc": "અન્ય બ્લડ ગ્રુપ અથવા વિસ્તાર પસંદ કરો."
+  },
+  "profile": {
+    "title": "મારી પ્રોફાઇલ",
+    "avatarLabel": "પ્રોફાઇલ ફોટો",
+    "uploadPhoto": "ફોટો અપલોડ કરો",
+    "saveSuccess": "પ્રોફાઇલ અપડેટ થઈ",
+    "duplicateTab": "ડુપ્લિકેટ તપાસ",
+    "checkDuplicates": "ડુપ્લિકેટ તપાસો",
+    "phoneMatch": "સમાન ફોન નંબર",
+    "nameMatch": "સમાન નામ"
   }
 }

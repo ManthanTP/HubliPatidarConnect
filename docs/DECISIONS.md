@@ -42,3 +42,14 @@
 
 13. **Remote Local Workflow vs. CI Stack**
     - Because Docker is unavailable on the local development machine, local commands target `--remote` (`supabase db push --remote`, `supabase gen types typescript --remote`, `supabase functions deploy`), while GitHub Actions CI (`rls` and `e2e` jobs) runs `supabase start` against a local Docker Supabase stack.
+
+## Pre-Fixes, Staff Access & Phase 2
+
+14. **Public JS Bundle Budget (`< 150 KB` gzip) via `React.cloneElement` in `Button`**
+    - Replaced `@radix-ui/react-slot` inside `Button.tsx` with direct `React.cloneElement` attribute merging when `asChild` is set, preventing public SSG routes from pulling `vendor-radix` (`~19 KB` gzip) into initial public chunks and keeping total public initial JS at `138.10 KB` gzip.
+
+15. **Hidden Staff Panel Path (`VITE_STAFF_PATH`) + `aal2` Gate**
+    - Moved all staff administration under configurable `STAFF_BASE_PATH` (default `/hpc-staff`), returning the standard `NotFoundPage` to anonymous and non-staff users, plus mandatory 30-minute inactivity auto-logout (`StaffIdleWatcher`) and optional TOTP MFA enforcement (`require_staff_mfa` gating `aal2` in both UI guards and RLS `is_admin`/`is_manager_or_admin`).
+
+16. **Explicit App-Level Hydration for Secondary Directory Joins**
+    - Rather than relying on PostgREST embedded joins without foreign-key hint overhead in client types, directory, committee, and businesses pages batch-fetch related `persons`, `firms`, `groups`, and `person_contacts` via `.in(...)` queries over the current cursor page (`20` rows), preserving strict RLS filtering on `person_contacts.hide_phone`.

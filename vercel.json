@@ -4,10 +4,13 @@
     { "source": "/login", "destination": "/index.html" },
     { "source": "/signup", "destination": "/index.html" },
     { "source": "/pending", "destination": "/index.html" },
+    { "source": "/rejected", "destination": "/index.html" },
+    { "source": "/suspended", "destination": "/index.html" },
+    { "source": "/change-password", "destination": "/index.html" },
     { "source": "/app", "destination": "/index.html" },
     { "source": "/app/(.*)", "destination": "/index.html" },
-    { "source": "/admin", "destination": "/index.html" },
-    { "source": "/admin/(.*)", "destination": "/index.html" }
+    { "source": "/hpc-staff", "destination": "/index.html" },
+    { "source": "/hpc-staff/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

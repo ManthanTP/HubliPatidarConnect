@@ -19,7 +19,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui';
-import { useAuth } from '@/features/auth/AuthContext';
+import { useAuth } from '@/features/auth/authHooks';
 import { normalizeIndianPhone, phoneToInternalEmail } from '@/lib/phoneAuth';
 import { supabase } from '@/lib/supabase';
 
