@@ -130,9 +130,9 @@ export function SignupPage() {
         p_family_name: values.familyName?.trim() ?? '',
         p_full_name: values.fullName.trim(),
         p_phone: values.phone.trim(),
-        p_email: trimmedEmail.length > 0 ? trimmedEmail : null,
-        p_full_name_local: values.fullNameLocal?.trim() || null,
-        p_gender: values.gender ?? null,
+        p_email: trimmedEmail.length > 0 ? trimmedEmail : undefined,
+        p_full_name_local: values.fullNameLocal?.trim() || undefined,
+        p_gender: values.gender,
       });
       if (rpcError) {
         setServerError(rpcError.message);
@@ -143,9 +143,9 @@ export function SignupPage() {
         p_family_code: values.familyCode?.trim().toUpperCase() ?? '',
         p_full_name: values.fullName.trim(),
         p_phone: values.phone.trim(),
-        p_email: trimmedEmail.length > 0 ? trimmedEmail : null,
-        p_full_name_local: values.fullNameLocal?.trim() || null,
-        p_gender: values.gender ?? null,
+        p_email: trimmedEmail.length > 0 ? trimmedEmail : undefined,
+        p_full_name_local: values.fullNameLocal?.trim() || undefined,
+        p_gender: values.gender,
       });
       if (rpcError) {
         setServerError(rpcError.message);
